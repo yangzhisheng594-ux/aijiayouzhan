@@ -1,0 +1,21 @@
+# New API 网关 · docker-compose
+# 用法（香港轻量服务器，宝塔装好 Docker 后）:
+#   cd /www/aijiayouzhan/server && bash install.sh
+# 默认端口 3000，用 Nginx/宝塔反代到 api.aijiayouzhan.com 并挂 SSL。
+# 密钥等环境变量从同目录 .env 读取（.env.example 为模板，真实值不提交）。
+
+services:
+  new-api:
+    image: calciumion/new-api:latest
+    container_name: new-api
+    restart: always
+    ports:
+      - "127.0.0.1:3000:3000"      # 只监听本机，由 Nginx 反代对外
+    env_file: .env
+    volumes:
+      - ./data:/data
+    healthcheck:
+      test: ["CMD-SHELL", "wget -q -O - http://localhost:3000/api/status | grep -q success"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
