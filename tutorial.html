@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>上手教程 · AI 加油站</title>
+<meta name="description" content="怎么买会员、怎么接 API、怎么测网络，一步步教你。">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body data-page="tutorial.html">
+
+<div class="wrap"><div class="page-hero">
+  <h1>上手教程</h1>
+  <p>怎么买、怎么接 API、怎么测网络。每一步都写给第一次用的人。</p>
+</div></div>
+
+<section style="padding-top:36px"><div class="wrap">
+  <div class="sec-head"><h2>① 怎么买会员 / 代充</h2></div>
+  <div class="tut">
+    <div class="t-item"><h3><span class="n">1</span>在代充页选套餐</h3>
+      <p>确认权益和价格后点「去店铺下单」，会跳转到合作店铺的商品页。</p></div>
+    <div class="t-item"><h3><span class="n">2</span>填写您自己的账号信息</h3>
+      <p>会员类商品只需要您<b>自己账号的邮箱</b>（用于直充订阅）。我们全程<b>不需要您的密码和两步验证码</b>。</p></div>
+    <div class="t-item"><h3><span class="n">3</span>付款等待到账</h3>
+      <p>一般 30 分钟内到账，最迟 24 小时。到账后可在您账号的「订阅 / Billing」页看到新订阅。</p></div>
+    <div class="t-item"><h3><span class="n">4</span>没到账怎么办</h3>
+      <p>保留订单号，走店铺订单页的售后入口。未到账自动补发，24 小时未解决可全额退款。</p></div>
+  </div>
+</div></section>
+
+<section class="alt"><div class="wrap">
+  <div class="sec-head"><h2>② 怎么接 API</h2></div>
+  <div class="tut">
+    <div class="t-item"><h3><span class="n">1</span>注册控制台并充值</h3>
+      <p>在「算力 API」页点「注册 / 进入控制台」，邮箱注册后按需充值（10 元起）。</p></div>
+    <div class="t-item"><h3><span class="n">2</span>创建令牌（API Key）</h3>
+      <p>控制台 → 令牌 → 新建。选择分组（标准 / 大流量），设置额度上限，复制生成的 <code>sk-…</code>。</p></div>
+    <div class="t-item"><h3><span class="n">3</span>改两个参数就能用</h3>
+      <p>OpenAI 兼容接口，代码里只需改 base_url 和 key，模型名与官方一致：</p>
+      <ol>
+        <li>base_url 换成：<code>https://你的NewAPI域名/v1</code>（在控制台首页可见）</li>
+        <li>api_key 换成：<code>sk-…</code>（您刚创建的令牌）</li>
+        <li>model 不变，如 <code>gpt-5.2</code>、<code>deepseek-v3</code></li>
+      </ol></div>
+    <div class="t-item"><h3><span class="n">4</span>验证</h3>
+      <p>先用控制台「在线测试」跑一条对话确认计费正常，再接入自己的项目。用量与余额在控制台实时可见。</p></div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <div class="sec-head"><h2>③ 怎么测网络</h2></div>
+  <div class="tut">
+    <div class="t-item"><h3><span class="n">1</span>测连通性</h3>
+      <p>终端执行 <code>curl https://你的NewAPI域名/v1/models -H "Authorization: Bearer sk-…"</code>，能返回模型列表即通。</p></div>
+    <div class="t-item"><h3><span class="n">2</span>测延迟</h3>
+      <p>观察 curl 耗时。国内访问站点服务器在香港轻量上，一般 50–120ms；如超时检查本地网络或代理规则。</p></div>
+    <div class="t-item"><h3><span class="n">3</span>常见报错</h3>
+      <ol>
+        <li><code>401</code>：令牌错误或已过期 → 重新生成令牌</li>
+        <li><code>429</code>：触发分组限流 → 降低并发或升级分组</li>
+        <li><code>insufficient quota</code>：余额不足 → 控制台充值</li>
+      </ol></div>
+  </div>
+</div></section>
+
+<script src="assets/site.js"></script>
+</body>
+</html>
