@@ -1,0 +1,17 @@
+# ===== 密钥与私有配置（绝不提交）=====
+server/.env
+server/patrol/config.yaml
+**/*.key
+**/*.pem
+
+# ===== 运行产物 =====
+server/data/
+server/patrol/patrol.log
+server/deals/deals.log
+**/__pycache__/
+*.pyc
+
+# ===== 系统 =====
+.DS_Store
+Thumbs.db
+node_modules/
