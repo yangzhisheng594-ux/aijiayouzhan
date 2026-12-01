@@ -67,7 +67,7 @@ python3 generate_deals.py    # 生成 ../../deals-data.js
 crontab -e
   0 */6 * * * cd /www/aijiayouzhan/server/deals && python3 generate_deals.py >> deals.log 2>&1
 ```
-devils.html 已改为优先读 `deals-data.js`（页头「上次更新」自动变），文件不在就用内置兜底数据。
+优惠情报页（deals.html）会优先读 `deals-data.js`（页头「上次更新」自动变），文件不在就用内置兜底数据。
 
 ## 5. 一期验收清单
 
