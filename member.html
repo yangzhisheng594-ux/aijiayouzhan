@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>会员代充 · AI 加油站</title>
+<meta name="description" content="ChatGPT Plus / Claude Pro / Grok / Gemini 等会员代充，直充到您自己的账号，不经手密码。">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body data-page="member.html">
+
+<div class="wrap"><div class="page-hero">
+  <h1>会员代充</h1>
+  <p>标品代充：只把订阅充到<b>您自己的账号</b>上。不需要提供密码和两步验证，付款与售后由合作店铺直清。</p>
+</div></div>
+
+<section style="padding-top:36px"><div class="wrap">
+  <div class="sec-head"><h2>OpenAI 系</h2><p>Plus 全家桶 · 直充到账 · 30 分钟内发货</p></div>
+  <div class="table-wrap"><table>
+    <thead><tr><th>套餐</th><th>权益</th><th>价格</th><th>到账</th><th></th></tr></thead>
+    <tbody>
+      <tr><td><b>ChatGPT Plus</b></td><td>GPT-5.2 高级模型、绘图、深度研究</td><td><span class="hl">¥138/月</span></td><td>30 分钟内</td>
+        <td><a class="btn btn-accent" href="#" data-shop>去店铺下单</a></td></tr>
+      <tr><td><b>ChatGPT Go</b></td><td>轻量版订阅，性价比之选</td><td><span class="hl">¥68/月</span></td><td>30 分钟内</td>
+        <td><a class="btn btn-ghost" href="#" data-shop>去店铺下单</a></td></tr>
+      <tr><td><b>Pro 5X</b></td><td>5 倍用量，重度用户</td><td><span class="hl">¥498/月</span></td><td>当日</td>
+        <td><a class="btn btn-ghost" href="#" data-shop>去店铺下单</a></td></tr>
+      <tr><td><b>Pro 20X</b></td><td>20 倍用量，工作流主力</td><td><span class="hl">¥1,280/月</span></td><td>当日</td>
+        <td><a class="btn btn-ghost" href="#" data-shop>去店铺下单</a></td></tr>
+      <tr><td><b>Pro 50X</b></td><td>团队级用量，按需开通</td><td><span class="hl">询价</span></td><td>预约</td>
+        <td><a class="btn btn-ghost" href="#" data-shop>联系客服</a></td></tr>
+    </tbody>
+  </table></div>
+</div></section>
+
+<section class="alt"><div class="wrap">
+  <div class="sec-head"><h2>Claude / Grok / Gemini</h2><p>同样直充规则 · 价格随官方活动微调，以店铺实付为准</p></div>
+  <div class="table-wrap"><table>
+    <thead><tr><th>套餐</th><th>权益</th><th>价格</th><th>到账</th><th></th></tr></thead>
+    <tbody>
+      <tr><td><b>Claude Pro</b></td><td>长文档分析、代码友好，支持 OAuth 接入</td><td><span class="hl">¥290/月</span></td><td>30 分钟内</td>
+        <td><a class="btn btn-accent" href="#" data-shop>去店铺下单</a></td></tr>
+      <tr><td><b>Grok / X Premium</b></td><td>X 平台会员 + Grok 高级模型</td><td><span class="hl">¥79/月</span></td><td>30 分钟内</td>
+        <td><a class="btn btn-ghost" href="#" data-shop>去店铺下单</a></td></tr>
+      <tr><td><b>Gemini Advanced</b></td><td>Google AI 订阅 + 2TB 云盘权益</td><td><span class="hl">¥149/月</span></td><td>当日</td>
+        <td><a class="btn btn-ghost" href="#" data-shop>去店铺下单</a></td></tr>
+      <tr><td><b>Muse Writer</b></td><td>写作工具订阅代充</td><td><span class="hl">¥59/月</span></td><td>当日</td>
+        <td><a class="btn btn-ghost" href="#" data-shop>去店铺下单</a></td></tr>
+    </tbody>
+  </table></div>
+</div></section>
+
+<section><div class="wrap">
+  <div class="sec-head"><h2>号码专区</h2><p>用于注册/接码的海外电话卡 · 自选归属地 · 仅标品</p></div>
+  <div class="grid-3" id="phones"><!-- JS 渲染 --></div>
+  <div class="faq" style="margin-top:34px">
+    <details><summary>下单后需要我做什么？</summary>
+      <div class="ans">会员类只需在订单备注里填写您自己的账号邮箱（不需要密码）。我们会把订阅直充到该账号，到账后在账号订阅页可见。</div></details>
+    <details><summary>为什么有的显示「询价 / 看店」？</summary>
+      <div class="ans">Pro 50X、成品号等属于低频/库存型商品，价格和库存实时变动，请进店铺查看实时页或联系客服。</div></details>
+    <details><summary>售后怎么走？</summary>
+      <div class="ans">所有代充订单在店铺内完成支付，售后按店铺订单流程处理：未到账自动补发，24 小时未解决可全额退款。详见「关于 / 售后」页。</div></details>
+  </div>
+</div></section>
+
+<script>
+const phones = [
+  {name:"美国实体卡", desc:"长期号 · 可接码可收短信", price:"¥35 起"},
+  {name:"英国/欧洲卡", desc:"注册 OpenAI / Claude 常用", price:"¥45 起"},
+  {name:"日韩卡", desc:"适合 X / Gemini 区域订阅", price:"¥40 起"},
+];
+document.getElementById("phones").innerHTML = phones.map(p =>
+  `<div class="info-card"><h3>${p.name}</h3><p>${p.desc}</p>
+   <div style="margin-top:12px;display:flex;align-items:center;justify-content:space-between">
+     <span style="color:var(--accent);font-weight:900;font-size:19px">${p.price}</span>
+     <a class="btn btn-ghost" href="#" data-shop>看店</a></div></div>`).join("");
+</script>
+<script src="assets/site.js"></script>
+</body>
+</html>

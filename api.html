@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>算力 API · AI 加油站</title>
+<meta name="description" content="自建 New API 网关：OpenAI 兼容接口，一个 Key 调 GPT / Claude / DeepSeek，按量计费。">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body data-page="api.html">
+
+<div class="wrap"><div class="page-hero">
+  <h1>算力 API</h1>
+  <p>自建 New API 网关，OpenAI 兼容格式。注册后在控制台创建令牌，一个 Key 调用多家模型，按 token 用量计费，余额透明可对账。</p>
+</div></div>
+
+<section style="padding-top:36px"><div class="wrap">
+  <div class="sec-head"><h2>四步接入</h2></div>
+  <div class="steps">
+    <div class="step"><span class="num">1</span><h3>注册控制台</h3><p>用邮箱注册 New API 控制台账号。</p></div>
+    <div class="step"><span class="num">2</span><h3>在线充值</h3><p>按需充值，10 元起充，余额即时到账。</p></div>
+    <div class="step"><span class="num">3</span><h3>创建令牌</h3><p>控制台新建 API Key，选好分组和限额。</p></div>
+    <div class="step"><span class="num">4</span><h3>替换 base_url</h3><p>代码里把官方地址换成站点地址即可，模型名不变。</p></div>
+  </div>
+  <div style="margin-top:22px;display:flex;gap:12px;flex-wrap:wrap">
+    <a class="btn btn-accent btn-lg" href="#" data-newapi>注册 / 进入控制台 →</a>
+    <a class="btn btn-ghost btn-lg" href="#" data-newapi-doc>接口文档</a>
+    <a class="btn btn-ghost btn-lg" href="tutorial.html">接入教程</a>
+  </div>
+</div></section>
+
+<section class="alt"><div class="wrap">
+  <div class="sec-head"><h2>价格表</h2><p>倍率已按上家折扣价折算上浮，长期稳定 · 单位：¥ / 百万 token</p></div>
+  <div class="table-wrap"><table>
+    <thead><tr><th>模型</th><th>输入</th><th>输出</th><th>备注</th></tr></thead>
+    <tbody>
+      <tr><td><b>GPT-5.2</b></td><td>¥21</td><td>¥84</td><td>旗舰推理</td></tr>
+      <tr><td><b>GPT-5.2 mini</b></td><td>¥2.8</td><td>¥11</td><td>高频轻量</td></tr>
+      <tr><td><b>Claude Sonnet 4.6</b></td><td>¥22</td><td>¥110</td><td>代码 / 长文档</td></tr>
+      <tr><td><b>Claude Haiku 4.6</b></td><td>¥5.6</td><td>¥28</td><td>快速响应</td></tr>
+      <tr><td><b>DeepSeek V3</b></td><td><span class="hl">¥1.6</span></td><td><span class="hl">¥6.4</span></td><td>国产性价比</td></tr>
+      <tr><td><b>DeepSeek R1</b></td><td><span class="hl">¥2.4</span></td><td>¥9.6</td><td>深度推理</td></tr>
+      <tr><td><b>Qwen-Max</b></td><td>¥16</td><td>¥64</td><td>中文场景</td></tr>
+      <tr><td><b>Embedding 系列</b></td><td>¥0.4 起</td><td>—</td><td>向量化 / 检索</td></tr>
+    </tbody>
+  </table></div>
+  <p style="margin-top:12px;font-size:12px;color:var(--muted)">价格为示例占位，上线前按上家实际折扣价折算后填写；每月复核一次倍率。</p>
+</div></section>
+
+<section><div class="wrap">
+  <div class="sec-head"><h2>两种分组</h2><p>按场景选组，互不影响</p></div>
+  <div class="grid-3">
+    <div class="info-card"><h3>🟢 标准组 · 推荐</h3>
+      <p>直连上家官方渠道，价格按上表。适合日常应用、聊天机器人和中小项目。</p></div>
+    <div class="info-card"><h3>⚡ 大流量组</h3>
+      <p>并发更高、配额更大，适合批处理和长跑任务。联系客服开通并单独报价。</p></div>
+    <div class="info-card"><h3>🧪 试用组</h3>
+      <p>新注册账号默认可用少量试用额度，跑通流程后再充值转正。</p></div>
+  </div>
+</div></section>
+
+<script>
+/* data-shop / data-newapi 链接统一由 site.js 注入 */
+</script>
+<script src="assets/site.js"></script>
+<script>
+document.querySelectorAll("[data-shop]").forEach(a=>{a.href=SHOP_URL;a.target="_blank";a.rel="noopener"});
+document.querySelectorAll("[data-newapi]").forEach(a=>{a.href=NEWAPI_URL;a.target="_blank";a.rel="noopener"});
+document.querySelectorAll("[data-newapi-doc]").forEach(a=>{a.href=NEWAPI_URL+"/docs";a.target="_blank";a.rel="noopener"});
+</script>
+</body>
+</html>
