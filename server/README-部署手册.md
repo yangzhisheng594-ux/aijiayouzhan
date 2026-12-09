@@ -29,35 +29,61 @@ bash install.sh
 `install.sh` 会：装 Docker（缺则装）→ 复制运维配置 → 启动 `site-api` 容器 → 写入三条 crontab。
 验证：`curl http://127.0.0.1:8787/api/health` 返回 `{"ok": true, ...}`。
 
-数据库在 `server/data/app.db`（SQLite，已挂载到宿主机，备份这个文件即可）。
+数据库在 `server/data/app.db`（Docker 卷）。**备份就是备份这个文件**，建议每天 crontab 复制一份到别处。
 
-## 2. 宝塔建站（主站）
+## 2. 宝塔建站
 
-1. 网站 → 添加站点：域名 `aijiayouzhan.com`，纯静态，根目录 `/www/aijiayouzhan/site`。
-2. 把仓库根目录除 `server/` 外的全部文件（`*.html`、`assets/`、`deals-data.js`、`robots.txt`、`sitemap.xml`）放进根目录。
-3. 配置文件里加上 `server/nginx/aijiayouzhan.conf` 中主站 `server` 块的 `location /api/` 反代段（宝塔也可在「反向代理」里建：目标 `http://127.0.0.1:8787`，发送域名 `$host`）。
-4. SSL → Let's Encrypt 申请，开启强制 HTTPS。
-5. 访问 `https://aijiayouzhan.com/`，点「登录 / 注册」走一遍注册与打卡，能进金币中心即通。
+1. 网站 → 添加站点 `aijiayouzhan.com`，根目录 `/www/aijiayouzhan/site`
+2. 把仓库根目录**除 `server/` 外**的所有文件放进根目录（`index.html`、各页面、`assets/`、`robots.txt`、`sitemap.xml`、`deals-data.js`）
+3. 按 `server/nginx/aijiayouzhan.conf` 检查配置，重点是这一段（宝塔可在「反向代理」里加，目标 `http://127.0.0.1:8787`，发送域名 `$host`）：
 
-## 3. 日常管理
-
-```bash
-docker compose ps                       # 看容器
-docker compose logs -f site-api         # 看后端日志
-docker compose exec site-api python3 admin.py pending      # 待核实的消费回填
-docker compose exec site-api python3 admin.py approve 1    # 核实通过，按实付金额入账
-docker compose exec site-api python3 admin.py stats        # 用户 / 金币 / 奖池
-docker compose exec site-api python3 admin.py draw --n 2   # 开奖：按投币加权抽 2 人
+```nginx
+location /api/ {
+    proxy_pass http://127.0.0.1:8787;
+    proxy_set_header Host $host;
+    proxy_set_header X-Real-IP $remote_addr;
+    proxy_set_header X-Forwarded-Proto $scheme;
+    client_max_body_size 16k;
+}
 ```
 
-回填核实步骤：用户在店铺付款 → 在金币中心提交订单号 → `admin.py pending` 列出 → 到店铺后台核对订单存在且未退款 → `approve <id>`。驳回用 `reject <id> --reason "..."`。
+4. 申请 SSL（Let's Encrypt），开启强制 HTTPS。**必须是 https**：登录 Cookie 带 Secure 标记，http 下无法登录。
 
-## 4. 每月要做的事
+## 3. 上线验收
 
-1. 25 日投币截止后、开奖前：`admin.py draw` 抽出中奖名单，人工发奖。
-2. 开奖后：把脱敏后的中奖名单写进 `about.html` 的「开奖公示」。
-3. 更新下一期时间：`assets/site.js` 的 `SITE.LOTTERY_END`、`server/docker-compose.yml` 的 `LOTTERY_END`，然后 `docker compose up -d site-api` 重建容器。
-4. 按需调整首页奖品文案（`index.html` 的 `.prizes` 区域）。
+- [ ] 打开首页，右上角显示「登录 / 注册」
+- [ ] 注册一个账号，金币显示 1；点「每日打卡」变 6；刷新后仍是登录状态
+- [ ] 打开 `member.html`，商品按钮跳到你的店铺
+- [ ] 提交一条消费回填，服务器上运行 `docker compose exec site-api python3 admin.py pending` 能看到
+- [ ] 打开 `env-check.html` 点「开始检测」，出现分数和 8 项结果
+- [ ] 把 `site-api` 容器停掉 1 分钟，5 分钟内收到运维 Agent 的报警（配置了推送渠道时）
+
+## 4. 日常运维
+
+```bash
+cd /www/aijiayouzhan/server
+
+# 用户提交的消费回填：先到店铺后台核对订单号存在且未退款，再通过
+docker compose exec site-api python3 admin.py pending
+docker compose exec site-api python3 admin.py approve <编号>            # 按提交的实付金额入账
+docker compose exec site-api python3 admin.py approve <编号> --amount 98   # 金额不对时改
+docker compose exec site-api python3 admin.py reject <编号> --reason "订单已退款"
+
+# 看概况 / 某个用户 / 手动发金币
+docker compose exec site-api python3 admin.py stats
+docker compose exec site-api python3 admin.py user someone@example.com
+docker compose exec site-api python3 admin.py award someone@example.com 20 "活动补偿"
+
+# 开奖：按投币加权随机抽 2 人（只打印结果，需人工发奖并到「关于」页公示）
+docker compose exec site-api python3 admin.py draw --n 2
+
+# 换下一期：改 docker-compose.yml 的 LOTTERY_END 和 assets/site.js 的 SITE.LOTTERY_END，然后
+docker compose up -d site-api
+
+# 更新代码
+cd /www/aijiayouzhan && git pull
+cd server && docker compose restart site-api
+```
 
 ## 5. 运维 Agent
 

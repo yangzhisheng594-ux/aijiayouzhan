@@ -29,8 +29,20 @@ def conn(path):
     return c
 
 
-def now():
-    return datetime.now(BJ).isoformat(timespec="seconds")
+def coins(c, uid):
+    return int(c.execute("SELECT COALESCE(SUM(delta),0) s FROM ledger WHERE user_id=?", (uid,)).fetchone()["s"])
+
+
+def credit(c, uid, delta, reason, ref=None):
+    c.execute("INSERT INTO ledger(user_id,delta,reason,ref,created_at) VALUES(?,?,?,?,?)",
+              (uid, delta, reason, ref, datetime.now(BJ).isoformat(timespec="seconds")))
+
+
+def find_user(c, key):
+    r = c.execute("SELECT * FROM users WHERE email=? OR invite_code=?", (key.lower(), key)).fetchone()
+    if not r:
+        sys.exit(f"找不到用户：{key}")
+    return r
 
 
 def main():
@@ -40,69 +52,60 @@ def main():
     sub.add_parser("pending")
     sub.add_parser("stats")
     p = sub.add_parser("approve"); p.add_argument("id", type=int); p.add_argument("--amount", type=float)
-    p = sub.add_parser("reject"); p.add_argument("id", type=int); p.add_argument("--reason", default="")
-    p = sub.add_parser("user"); p.add_argument("email")
-    p = sub.add_parser("award"); p.add_argument("email"); p.add_argument("coins", type=int); p.add_argument("reason", nargs="?", default="活动发放")
-    p = sub.add_parser("draw"); p.add_argument("--n", type=int, default=1)
+    p = sub.add_parser("reject"); p.add_argument("id", type=int); p.add_argument("--reason", default="订单核实未通过")
+    p = sub.add_parser("user"); p.add_argument("key")
+    p = sub.add_parser("award"); p.add_argument("key"); p.add_argument("coins", type=int); p.add_argument("reason")
+    p = sub.add_parser("draw"); p.add_argument("--n", type=int, default=2)
     a = ap.parse_args()
-
     c = conn(a.db)
+
     if a.cmd == "pending":
-        rows = c.execute("SELECT b.id, u.email, b.order_no, b.amount, b.note, b.created_at FROM backfills b "
-                         "JOIN users u ON u.id=b.user_id WHERE b.status='pending' ORDER BY b.id").fetchall()
+        rows = c.execute("SELECT b.*, u.email FROM backfills b JOIN users u ON u.id=b.user_id WHERE b.status='pending' ORDER BY b.id").fetchall()
         if not rows:
-            print("没有待核实的回填")
+            print("没有待核实的回填。")
         for r in rows:
             print(f"#{r['id']}  {r['email']}  订单 {r['order_no']}  实付 {r['amount']:.2f}  备注：{r['note'] or '-'}  {r['created_at']}")
         print("\n到店铺后台核对订单号存在且未退款后：approve <id>")
-        return
-    if a.cmd == "approve":
-        r = c.execute("SELECT b.*, u.email FROM backfills b JOIN users u ON u.id=b.user_id WHERE b.id=? AND b.status='pending'", (a.id,)).fetchone()
+    elif a.cmd == "approve":
+        r = c.execute("SELECT b.*, u.email FROM backfills b JOIN users u ON u.id=b.user_id WHERE b.id=?", (a.id,)).fetchone()
         if not r:
-            sys.exit("找不到这条待核实记录")
-        amt = a.amount if a.amount is not None else r["amount"]
+            sys.exit("没有这条记录")
+        if r["status"] != "pending":
+            sys.exit(f"该记录已处理（{r['status']}）")
+        amount = a.amount if a.amount is not None else r["amount"]
+        n = int(round(amount))
         with c:
-            c.execute("UPDATE backfills SET status='approved', reviewed_at=? WHERE id=?", (now(), a.id))
-            c.execute("INSERT INTO ledger(user_id, delta, reason, ref, created_at) VALUES(?,?,?,?,?)",
-                      (r["user_id"], int(round(amt)), "backfill", r["order_no"], now()))
-        print(f"已入账：{r['email']} +{int(round(amt))} 金币（订单 {r['order_no']}）")
-        return
-    if a.cmd == "reject":
-        r = c.execute("SELECT b.*, u.email FROM backfills b JOIN users u ON u.id=b.user_id WHERE b.id=? AND b.status='pending'", (a.id,)).fetchone()
-        if not r:
-            sys.exit("找不到这条待核实记录")
+            credit(c, r["user_id"], n, "backfill", r["order_no"])
+            c.execute("UPDATE backfills SET status='approved', reviewed_at=? WHERE id=?",
+                      (datetime.now(BJ).isoformat(timespec="seconds"), a.id))
+        print(f"已入账：{r['email']} +{n} 金币（订单 {r['order_no']}）")
+    elif a.cmd == "reject":
         with c:
-            c.execute("UPDATE backfills SET status='rejected', reviewed_at=?, note=? WHERE id=?", (now(), (r["note"] or "") + f" | 驳回：{a.reason}" if a.reason else r["note"], a.id))
-        print(f"已驳回：{r['email']} 订单 {r['order_no']}")
-        return
-    if a.cmd == "stats":
-        u = c.execute("SELECT COUNT(*) n FROM users").fetchone()["n"]
-        ck = c.execute("SELECT COUNT(*) n FROM users WHERE last_checkin=?", (datetime.now(BJ).strftime("%Y-%m-%d"),)).fetchone()["n"]
-        co = c.execute("SELECT COALESCE(SUM(delta),0) s FROM ledger").fetchone()["s"]
-        bf = c.execute("SELECT COUNT(*) n FROM backfills WHERE status='pending'").fetchone()["n"]
+            c.execute("UPDATE backfills SET status='rejected', reviewed_at=? WHERE id=? AND status='pending'",
+                      (datetime.now(BJ).isoformat(timespec="seconds"), a.id))
+        print(f"#{a.id} 已驳回：{a.reason}（原因请在店铺客服里告知用户）")
+    elif a.cmd == "stats":
+        users = c.execute("SELECT COUNT(*) n FROM users").fetchone()["n"]
+        checked = c.execute("SELECT COUNT(*) n FROM users WHERE last_checkin=?", (datetime.now(BJ).strftime("%Y-%m-%d"),)).fetchone()["n"]
+        total = c.execute("SELECT COALESCE(SUM(delta),0) s FROM ledger").fetchone()["s"]
+        pending = c.execute("SELECT COUNT(*) n FROM backfills WHERE status='pending'").fetchone()["n"]
         rd = datetime.fromisoformat(LOTTERY_END).strftime("%Y-%m")
-        pool = c.execute("SELECT COALESCE(SUM(coins),0) s FROM lottery WHERE round=?", (rd,)).fetchone()["s"]
-        print(f"用户 {u} · 今日打卡 {ck} · 发出金币 {co} · 待核实回填 {bf} · 本期奖池 {pool} 枚")
-        return
-    if a.cmd == "user":
-        r = c.execute("SELECT * FROM users WHERE email=?", (a.email,)).fetchone()
-        if not r:
-            sys.exit("没有这个用户")
-        bal = c.execute("SELECT COALESCE(SUM(delta),0) s FROM ledger WHERE user_id=?", (r["id"],)).fetchone()["s"]
-        print(f"{r['email']}  金币 {bal}  邀请码 {r['invite_code']}  打卡 {r['checkin_days']} 天  注册 {r['created_at']}")
-        for l in c.execute("SELECT delta, reason, ref, created_at FROM ledger WHERE user_id=? ORDER BY id DESC LIMIT 20", (r["id"],)):
-            print(f"  {l['created_at']}  {l['delta']:+d}  {l['reason']}  {l['ref'] or ''}")
-        return
-    if a.cmd == "award":
-        r = c.execute("SELECT id FROM users WHERE email=?", (a.email,)).fetchone()
-        if not r:
-            sys.exit("没有这个用户")
+        pool = c.execute("SELECT COALESCE(SUM(coins),0) s, COUNT(DISTINCT user_id) n FROM lottery WHERE round=?", (rd,)).fetchone()
+        print(f"用户 {users} · 今日打卡 {checked} · 发出金币 {total} · 待核实回填 {pending}")
+        print(f"本期抽签（{rd}）：{pool['n']} 人投入共 {pool['s']} 金币")
+        for r in c.execute("SELECT reason, COUNT(*) n, SUM(delta) s FROM ledger GROUP BY reason ORDER BY s DESC"):
+            print(f"  {r['reason']:<14} {r['n']:>5} 笔  {r['s']:>+6}")
+    elif a.cmd == "user":
+        u = find_user(c, a.key)
+        print(f"{u['email']}  邀请码 {u['invite_code']}  金币 {coins(c, u['id'])}  打卡 {u['checkin_days']} 天  注册 {u['created_at'][:10]}")
+        for r in c.execute("SELECT created_at, delta, reason, ref FROM ledger WHERE user_id=? ORDER BY id DESC LIMIT 30", (u["id"],)):
+            print(f"  {r['created_at'][:16]}  {r['delta']:>+5}  {r['reason']}  {r['ref'] or ''}")
+    elif a.cmd == "award":
+        u = find_user(c, a.key)
         with c:
-            c.execute("INSERT INTO ledger(user_id, delta, reason, ref, created_at) VALUES(?,?,?,?,?)",
-                      (r["id"], a.coins, "admin_award", a.reason, now()))
-        print(f"已发放：{a.email} {a.coins:+d} 金币（{a.reason}）")
-        return
-    if a.cmd == "draw":
+            credit(c, u["id"], a.coins, "admin_award", a.reason)
+        print(f"已发放：{u['email']} {a.coins:+d} 金币（{a.reason}）")
+    elif a.cmd == "draw":
         rd = datetime.fromisoformat(LOTTERY_END).strftime("%Y-%m")
         rows = c.execute("SELECT l.user_id, u.email, SUM(l.coins) w FROM lottery l JOIN users u ON u.id=l.user_id "
                          "WHERE l.round=? GROUP BY l.user_id", (rd,)).fetchall()
