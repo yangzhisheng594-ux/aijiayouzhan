@@ -26,42 +26,46 @@
       <p class="small muted" style="margin-top:6px"><span id="userEmail"></span> · <span id="invitedBy"></span></p>
       <div class="row" style="margin-top:14px">
         <button class="btn btn-accent" id="checkinBtn" type="button">每日打卡 +5</button>
-        <button class="btn btn-ghost" id="logoutBtn" type="button">退出登录</button>
+        <span id="checkinState" class="badge"></span>
+        <button class="btn btn-ghost" id="logoutBtn" type="button" style="margin-left:auto">退出</button>
       </div>
-      <p class="small muted" id="checkinState" style="margin-top:8px"></p>
     </div>
     <div class="panel">
       <h3>邀请好友</h3>
-      <p class="small muted">好友用你的链接注册并首次打卡，你得 50 金币；TA 累计第 3 个打卡日，你再得 50；TA 首次打卡也得 20。每月最多奖励 20 位好友。</p>
+      <p class="small muted">好友用你的链接注册并首次打卡，你得 +50；TA 打卡满 3 天你再得 +50；好友首次打卡额外 +20。每月最多奖励 20 位好友。</p>
       <div class="copy-box" style="margin-top:10px">
-        <input type="text" id="inviteLink" readonly value="登录后生成邀请链接">
+        <input type="text" id="inviteLink" readonly>
         <button class="btn btn-primary" id="copyInvite" type="button">复制</button>
       </div>
     </div>
   </div>
 
-  <div class="panel" style="margin-top:16px">
-    <h3>消费回填：订单换金币</h3>
-    <p class="small muted">在 <span data-shop-name></span> 付款后，把订单号和实付金额填进来。核实后按实付 1 元 = 1 金币到账（一般 24 小时内）。</p>
-    <form id="backfillForm" class="row" style="margin-top:12px" autocomplete="off">
-      <input type="text" id="bfOrder" placeholder="订单号" required maxlength="40" style="flex:2;min-width:200px">
-      <input type="number" id="bfAmount" placeholder="实付金额（元）" required min="0.5" max="50000" step="0.01" style="flex:1;min-width:150px">
-      <input type="text" id="bfNote" placeholder="备注（选填）" maxlength="200" style="flex:1;min-width:150px">
-      <button class="btn btn-accent" type="submit">提交</button>
-    </form>
-    <p class="form-err" id="bfErr"></p>
-    <div class="list" id="bfList"></div>
-  </div>
-
-  <div class="panel" style="margin-top:16px">
-    <h3>月度抽签</h3>
-    <p class="small muted">每月 1 到 25 日投入金币，28 日 20:00 开奖；按投入数量加权抽奖。奖品与开奖结果见首页与「关于」页。</p>
-    <p style="margin-top:8px">奖池已有 <b id="poolCoins">0</b> 枚 · <b id="poolEntries">0</b> 次投币 · <b id="poolUsers">—</b> 人参与 · 我已投 <b id="mineCoins">0</b> 枚</p>
-    <div class="row" style="margin-top:12px">
-      <input type="number" id="joinInput" min="1" step="1" value="1" style="width:110px">
-      <button class="btn btn-gold" id="joinBtn" type="button">投入抽签</button>
+  <div class="grid-2" style="margin-top:16px">
+    <div class="panel">
+      <h3>消费回填（店铺实付 1 元 = 1 金币）</h3>
+      <p class="small muted">在 <a href="member.html">算力特惠</a> 下单付款后，把订单号填在这里。我们到店铺后台核实后入账，一般 24 小时内。</p>
+      <form id="backfillForm" style="margin-top:12px" autocomplete="off">
+        <div class="field"><label for="bfOrder">订单号</label><input id="bfOrder" type="text" required maxlength="64" placeholder="店铺订单页可复制"></div>
+        <div class="field"><label for="bfAmount">实付金额（元）</label><input id="bfAmount" type="number" required min="0.5" max="50000" step="0.01" placeholder="例如 128"></div>
+        <div class="field"><label for="bfNote">备注（选填）</label><input id="bfNote" type="text" maxlength="200" placeholder="比如：Plus 月卡"></div>
+        <div class="form-err" id="bfErr"></div>
+        <button class="btn btn-primary" type="submit">提交核实</button>
+      </form>
+      <div class="list" id="bfList" style="margin-top:12px"></div>
     </div>
-    <p class="small muted" style="margin-top:8px">开奖时间以首页倒计时为准；结果在「关于」页公示，中奖后按邮箱联系开通。</p>
+    <div class="panel" id="lottery">
+      <h3>月度抽签</h3>
+      <p class="small muted">每期用金币投入，开奖时按投入量加权抽取。奖品：ChatGPT Plus 月卡等。未中奖不解冻。</p>
+      <div class="row" style="margin-top:10px;gap:14px">
+        <span class="badge" id="lotteryState">加载中…</span>
+        <span class="small muted">奖池 <b id="poolCoins">—</b> 枚 · <b id="poolUsers">—</b> 人参与 · 我已投 <b id="mineCoins">0</b> 枚</span>
+      </div>
+      <div class="row" style="margin-top:12px">
+        <input type="number" id="joinInput" min="1" step="1" value="1" style="width:110px">
+        <button class="btn btn-gold" id="joinBtn" type="button">投入抽签</button>
+      </div>
+      <p class="small muted" style="margin-top:8px">开奖时间以首页倒计时为准；结果在「关于」页公示，中奖后按邮箱联系开通。</p>
+    </div>
   </div>
 
   <div class="grid-2" style="margin-top:16px">

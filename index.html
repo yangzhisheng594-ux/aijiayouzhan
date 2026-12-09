@@ -26,124 +26,133 @@
   </div>
 </div>
 
-<!-- ===== 月度福利：真实奖池 ===== -->
+<!-- ===== 月度福利 ===== -->
 <div class="wrap"><div class="lottery">
-  <h2>🎁 本月金币抽签</h2>
-  <p class="rule">做任务攒金币 → 25 日前投币 → 28 日 20:00 开奖 · 按投入数量加权</p>
-  <div class="countdown">
-    <span>距离开奖</span>
-    <span class="cd-box" id="cdD">--</span><span>天</span>
-    <span class="cd-box" id="cdH">--</span><span>时</span>
-    <span class="cd-box" id="cdM">--</span><span>分</span>
+  <h2>⛽ 油 Token 月度福利活动</h2>
+  <p class="rule">用站内金币参与本期抽选。未中奖时，参与积分自动解冻。</p>
+  <div class="countdown">距离计划公布还有
+    <span class="cd-box" id="cdD">--</span>天
+    <span class="cd-box" id="cdH">--</span>时
+    <span class="cd-box" id="cdM">--</span>分
   </div>
   <div class="status">
-    <span>奖池 <b id="poolCoins">0</b> 枚</span>
-    <span><b id="poolEntries">0</b> 次投币</span>
-    <span><b id="poolUsers">—</b> 人参与</span>
+    <span id="lotteryState" class="badge ok">加载中…</span>
+    <span>参与 <b id="poolUsers">—</b> 人</span>
+    <span>参与金币总数 <b id="poolCoins">—</b> 枚</span><span>奖品 <b>2</b> 份</span>
   </div>
   <div class="prizes">
-    <div class="prize"><h3>一等奖 · 1 名</h3><div class="src">ChatGPT Plus 月卡</div><div class="val">价值 ¥128</div></div>
-    <div class="prize"><h3>二等奖 · 2 名</h3><div class="src">谷歌成品 Plus 月卡</div><div class="val">价值 ¥56.4</div></div>
-    <div class="prize"><h3>三等奖 · 5 名</h3><div class="src">OpenAI Codex 接码</div><div class="val">价值 ¥6</div></div>
+    <div class="prize"><h3>ChatGPT Plus · 月卡</h3><p class="src">AI 加油站提供 · 确认领奖后按邮箱说明开通</p><div class="val">¥128 × 1</div></div>
+    <div class="prize"><h3>大模型 Token 号</h3><p class="src">第三方提供 · 以开奖公示为准</p><div class="val">¥30 × 1</div></div>
+    <div class="prize"><h3>＋ 品牌奖品</h3><p class="src">虚位以待 · 算力 / 硬件 / 会员均可提供活动奖品</p><div class="val">招募中</div></div>
   </div>
   <div class="actions">
-    <a class="btn btn-gold btn-lg" href="coins.html">去做任务攒金币</a>
-    <a class="btn btn-ghost" href="about.html#draw">开奖规则</a>
+    <a class="btn btn-primary" href="coins.html">登录参与（注册送 1 金币）</a>
+    <a class="btn btn-ghost" href="coins.html#lottery">活动规则</a>
+    <a class="btn btn-ghost" href="about.html">结果公示</a>
   </div>
 </div></div>
 
 <!-- ===== 方案机 ===== -->
 <div class="wrap"><div class="machine">
-  <h2>今天想让 AI 帮你干什么？</h2>
-  <p class="q">说出来，给你配一套「Agent + 模型 + 技能」</p>
+  <h2>今天想用 AI 做点什么？</h2>
+  <p class="q">摇出一组 Agent、模型和 Skill，作为上手参考；再按场景领对应的免费算力。</p>
   <div class="type-line"><span id="typed"></span><span class="caret"></span></div>
   <div class="slot-tags">
-    <button type="button">写一份周报</button>
-    <button type="button">把长视频剪成 10 条短视频</button>
-    <button type="button">做一套竞品监控</button>
-    <button type="button">批量修商品图</button>
-    <button type="button">写一个价格爬虫</button>
+    <button>💻 开发</button><button>🎬 做视频</button><button>📈 做交易</button><button>📊 做PPT</button>
+    <button>🎨 做设计</button><button>📗 数据表格</button><button>✍️ 写文案</button><button>🔍 做调研</button><button>🤖 自动化</button>
   </div>
   <div class="slot-face">
-    <div class="slot-col"><h4>AGENT</h4><div class="val" id="slotA">—</div></div>
-    <div class="slot-col"><h4>MODEL</h4><div class="val" id="slotM">—</div></div>
-    <div class="slot-col"><h4>SKILL</h4><div class="val" id="slotS">—</div></div>
+    <div class="slot-col"><h4>AGENT</h4><div class="val" id="slotA">?</div></div>
+    <div class="slot-col"><h4>模型</h4><div class="val" id="slotM">?</div></div>
+    <div class="slot-col"><h4>SKILL</h4><div class="val" id="slotS">?</div></div>
   </div>
   <div class="slot-ctrl">
-    <button class="lever" id="lever" type="button">摇一摇</button>
-    <a class="btn btn-primary" href="deals.html">先去领免费算力</a>
+    <a class="btn btn-ghost" href="deals.html">🎁 领免费算力</a>
+    <a class="btn btn-ghost" href="tutorial.html">🧩 看上手教程</a>
+    <button class="lever" type="button" onclick="spin()">SPIN</button>
   </div>
-  <p class="hint">方案仅作搭配参考，模型与技能以各平台实际提供为准。</p>
+  <p class="hint">点上面的标签换场景 · 拉拉杆 / 按 SPIN，摇出参考方案</p>
 </div></div>
 
-<!-- ===== 六大入口 ===== -->
+<!-- ===== 六大入口卡 ===== -->
 <div class="entries">
-  <div class="head"><h2>从哪开始都行</h2></div>
+  <div class="head"><h2>选择你的入口</h2></div>
   <div class="entry-grid">
-    <a class="entry-card" href="deals.html"><div class="big">🎁</div><h3>白嫖算力</h3><p>各家官方免费额度与每日签到，每天更新，不花一分钱先用起来。</p><span class="pill">每天可领</span><span class="go">去领取 →</span></a>
-    <a class="entry-card" href="member.html"><div class="big">💳</div><h3>算力特惠</h3><p>ChatGPT Plus 月卡、Pro 月卡、成品号、接码，店铺自动发卡。</p><span class="pill">付款即发</span><span class="go">去看看 →</span></a>
-    <a class="entry-card gold" href="coins.html"><div class="big">🪙</div><h3>金币中心</h3><p>打卡、邀请、消费回填都能攒金币，攒够了投进月度抽签。</p><span class="pill">注册即送</span><span class="go">去攒金币 →</span></a>
-    <a class="entry-card" href="tutorial.html"><div class="big">📖</div><h3>上手教程</h3><p>怎么买、怎么开通、怎么拿金币返现，一步一步写给新手。</p><span class="pill">5 分钟看懂</span><span class="go">去看教程 →</span></a>
-    <a class="entry-card" href="env-check.html"><div class="big">🛡️</div><h3>环境检测</h3><p>30 秒看看浏览器环境有没有风控风险，附整改建议。</p><span class="pill">本机检测</span><span class="go">去检测 →</span></a>
-    <a class="entry-card" href="about.html"><div class="big">💬</div><h3>关于 / 售后</h3><p>常见问题、售后规则、隐私说明与开奖公示。</p><span class="pill">有问题看这里</span><span class="go">去看看 →</span></a>
+    <a class="entry-card" href="deals.html"><div class="big">🎁</div><h3>白嫖算力</h3>
+      <p>整理各平台官方免费额度：新客礼包、每日签到、限时羊毛，标注时效与来源。</p>
+      <span class="pill">每日自动更新</span><span class="go">去领免费算力 →</span></a>
+    <a class="entry-card" href="member.html"><div class="big">⚡</div><h3>算力特惠</h3>
+      <p>ChatGPT Plus 月卡、Pro 5X、谷歌成品号、Codex 接码，店铺付款自动发卡。</p>
+      <span class="pill">Plus 月卡 ¥128 · 自动发货</span><span class="go">去看看 →</span></a>
+    <a class="entry-card gold" href="coins.html"><div class="big">🪙</div><h3>金币中心</h3>
+      <p>注册送 1、每日打卡 +5、邀请好友 +50、店铺消费 1 元返 1 金币，攒着抽会员。</p>
+      <span class="pill">消费回填 · 月度抽签</span><span class="go">去攒金币 →</span></a>
+    <a class="entry-card" href="env-check.html"><div class="big">🛡️</div><h3>环境检测</h3>
+      <p>30 秒测一下你的浏览器环境会不会让 AI 平台觉得「不对劲」，附整改建议。</p>
+      <span class="pill">本机检测 · 不上传数据</span><span class="go">去检测 →</span></a>
+    <a class="entry-card" href="tutorial.html"><div class="big">📘</div><h3>上手教程</h3>
+      <p>怎么买、怎么用卡密、怎么回填订单拿金币、常见报错怎么办，每一步都写给第一次用的人。</p>
+      <span class="pill">4 篇入门</span><span class="go">去看教程 →</span></a>
+    <a class="entry-card" href="about.html"><div class="big">💬</div><h3>关于 / 售后</h3>
+      <p>我们是谁、代充怎么做的、售后怎么走、隐私怎么保护，都在这里说清楚。</p>
+      <span class="pill">标品代充 · 不经手密码</span><span class="go">去了解 →</span></a>
   </div>
 </div>
 
 <!-- ===== 新手三步走 ===== -->
 <div class="steps3">
-  <div class="head"><div class="k">NEW HERE</div><h2>第一次来？三步走</h2></div>
-  <p class="sub">不用注册也能逛；想攒金币再注册。</p>
+  <div class="head"><div class="k">新手路线</div><h2>新手三步走：领算力 → 开工具 → 做作品</h2>
+    <p class="sub">每一步都有现成的入口，照着做，一个下午就能用 AI 做出第一个成果。</p></div>
   <div class="step-grid">
-    <div class="step-card"><div class="n">1</div><h3>先白嫖</h3><p>去「白嫖算力」把能领的免费额度领一遍，够用一阵子。</p><div class="meta"><span class="t">约 5 分钟</span><a href="deals.html">去领 →</a></div></div>
-    <div class="step-card"><div class="n">2</div><h3>不够再买</h3><p>要稳定的会员或接码，去「算力特惠」，付款后自动发卡。</p><div class="meta"><span class="t">按需</span><a href="member.html">去看看 →</a></div></div>
-    <div class="step-card"><div class="n">3</div><h3>顺手攒金币</h3><p>注册后每天打卡，买了东西回填订单号，金币拿去抽签。</p><div class="meta"><span class="t">每天 10 秒</span><a href="coins.html">去打卡 →</a></div></div>
+    <div class="step-card"><span class="n">1</span><h3>免费领算力</h3>
+      <p>去「白嫖算力」挑一两家平台注册，领新客 Token，拿到你的 API Key。</p>
+      <div class="meta"><span class="t">⏱ 约 5 分钟</span><a href="deals.html">去领取 →</a></div></div>
+    <div class="step-card"><span class="n">2</span><h3>需要会员就来店里</h3>
+      <p>想要 ChatGPT Plus 或 Codex，去算力特惠下单，付款自动发卡，照教程开通。</p>
+      <div class="meta"><span class="t">⏱ 约 10 分钟</span><a href="member.html">去看看 →</a></div></div>
+    <div class="step-card"><span class="n">3</span><h3>攒金币抽会员</h3>
+      <p>回填订单号、每日打卡、邀请好友，金币投入月度抽签，有机会抽到下个月的会员。</p>
+      <div class="meta"><span class="t">⏱ 每天顺手</span><a href="coins.html">去打卡 →</a></div></div>
   </div>
 </div>
 
-<!-- ===== 底部 CTA ===== -->
+<!-- ===== 大 CTA ===== -->
 <div class="final-cta"><div class="box">
-  <h2>把 AI 用起来，才是正经事</h2>
-  <p>先领免费额度，不够再买，买了还能攒金币。</p>
-  <div class="btns"><a href="deals.html">领免费算力</a><a class="ghost" href="coins.html">攒金币抽会员</a></div>
+  <h2>别让 AI 把你落下，今天就开始</h2>
+  <p>先把免费的算力领回家，需要的会员再来店里开。</p>
+  <div class="btns"><a href="deals.html">🎁 免费领算力</a><a class="ghost" href="coins.html">🪙 注册攒金币</a></div>
 </div></div>
+
+<!-- 悬浮金币 -->
+<a class="coin" href="coins.html" title="金币中心">🪙</a>
 
 <script src="assets/site.js"></script>
 <script src="assets/coins.js"></script>
 <script>
-/* ===== 倒计时（到 SITE.LOTTERY_END） ===== */
-function tickCountdown(){
-  const end = new Date(SITE.LOTTERY_END).getTime(), diff = end - Date.now();
-  const pad = n => String(Math.max(0, n)).padStart(2, "0");
-  const d = Math.floor(diff / 864e5), h = Math.floor(diff % 864e5 / 36e5), m = Math.floor(diff % 36e5 / 6e4);
-  ["cdD", "cdH", "cdM"].forEach((id, i) => { const el = document.getElementById(id); if (el) el.textContent = [pad(d), pad(h), pad(m)][i]; });
-}
-tickCountdown(); setInterval(tickCountdown, 30000);
-
 /* ===== 打字机 ===== */
-const LINES = ["写一份周报，顺便做三张图", "把 2 小时的录播剪成 10 条短视频", "做一个竞品价格监控，每天早上发我",
-  "把 200 张商品图统一修成白底", "帮我准备明天的路演 PPT", "给团队周报自动做复盘", "写一个爬虫监控价格"];
-let li = 0, ci = 0;
+const LINES = ["我想做个小红书爆款视频","帮我做一份路演 PPT","给团队周报自动做复盘","写一个爬虫监控价格"];
+let li=0, ci=0;
 (function type(){
   const el = document.getElementById("typed"), s = LINES[li];
   el.textContent = s.slice(0, ++ci);
-  if (ci < s.length) setTimeout(type, 90);
-  else setTimeout(() => { ci = 0; li = (li + 1) % LINES.length; type(); }, 2200);
+  if(ci < s.length) setTimeout(type, 90);
+  else setTimeout(()=>{ci=0; li=(li+1)%LINES.length; type()}, 2200);
 })();
 
 /* ===== 方案机 ===== */
-const AGENTS = ["WorkBuddy 助手", "浏览器自动化", "论文研读 Agent", "竞品监控 Agent", "剪辑流水线"];
-const MODELS = ["DeepSeek V3", "Qwen-Max", "GLM-4.7", "Claude Sonnet", "GPT-5.2", "Kimi"];
-const SKILLS = ["PPT 大纲生成", "表格清洗", "爆款标题库", "长文摘要", "代码审查", "图片批量修"];
-const r = a => a[Math.floor(Math.random() * a.length)];
+const AGENTS=["WorkBuddy 助手","浏览器自动化","论文研读 Agent","竞品监控 Agent","剪辑流水线"];
+const MODELS=["DeepSeek V3","Qwen-Max","GLM-4.7","Claude Sonnet","GPT-5.2","Kimi"];
+const SKILLS=["PPT 大纲生成","表格清洗","爆款标题库","长文摘要","代码审查","图片批量修"];
+const r=a=>a[Math.floor(Math.random()*a.length)];
 function spin(){
-  let n = 0;
-  const iv = setInterval(() => {
-    slotA.textContent = r(AGENTS); slotM.textContent = r(MODELS); slotS.textContent = r(SKILLS);
-    if (++n > 12) { clearInterval(iv); toast("摇出方案了，去领算力试试 →"); }
-  }, 80);
+  let n=0;
+  const iv=setInterval(()=>{
+    slotA.textContent=r(AGENTS); slotM.textContent=r(MODELS); slotS.textContent=r(SKILLS);
+    if(++n>12){clearInterval(iv); toast("摇出方案了，去领算力试试 →");}
+  },80);
 }
-document.querySelectorAll(".slot-tags button").forEach(b => b.addEventListener("click", () => {
-  document.getElementById("typed").textContent = b.textContent.trim() + "：帮我搞定";
+document.querySelectorAll(".slot-tags button").forEach(b=>b.addEventListener("click",()=>{
+  document.getElementById("typed").textContent = b.textContent.trim()+"：帮我搞定";
 }));
 </script>
 </body>

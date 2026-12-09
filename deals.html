@@ -25,17 +25,25 @@
     </div>
   </div>
   <div class="grid-3" id="dealGrid"></div>
-  <div class="notice" style="margin-top:18px">有新的羊毛或活动？到「关于」页联系我们投稿，核实后上架并署名。链接均指向各平台官方页面，登录与领取请在官方页面完成。</div>
+  <div class="notice" style="margin-top:18px">发现新的官方活动？<a href="about.html#contact">告诉我们</a>，核实采用后首次投稿送 500 金币。</div>
+  <p class="small muted" style="margin-top:12px">免责声明：活动信息随时变动，以官方页面为准。本站只整理信息，不代操作、不收费。</p>
 </div></section>
 
 <script src="deals-data.js"></script>
 <script src="assets/site.js"></script>
 <script src="assets/coins.js"></script>
 <script>
-const COLORS = { "免费": ["#f0fdf4", "#166534"], "羊毛": ["#fffbeb", "#92400e"], "降价": ["#eff6ff", "#1d4ed8"] };
-function render(f) {
-  const data = window.DEALS_DATA || [];
-  const list = data.filter(d => f === "all" || d.cat === f);
+const DEALS = window.DEALS_DATA || [
+  {cat:"免费", title:"超算互联网新客礼包", desc:"CPU 2000 核时 + GPU 500 卡时，注册即领", src:"超算互联网官网", time:"今日"},
+  {cat:"免费", title:"阿里云百炼 Token 礼包", desc:"新客约 ¥450 额度，通义/DeepSeek/GLM 可用", src:"阿里云", time:"今日"},
+  {cat:"免费", title:"DeepSeek 官方体验赠金", desc:"¥6 赠金，调用 R1 / V3", src:"DeepSeek 开放平台", time:"1 天前"},
+  {cat:"羊毛", title:"Cloudflare Workers AI", desc:"每日免费推理额度自动刷新，多款开源模型", src:"Cloudflare", time:"1 天前"},
+  {cat:"羊毛", title:"AMD AI 开发者平台", desc:"多款开源模型每日免费用，无需绑卡", src:"AMD", time:"2 天前"},
+  {cat:"降价", title:"DeepSeek V3 输入价下调", desc:"API 价格表已更新", src:"DeepSeek 官方", time:"3 天前"},
+];
+const COLORS = {"免费":["#f0fdf4","#16a34a"],"羊毛":["#fffbeb","#d97706"],"降价":["#eff6ff","#2563eb"]};
+function render(f){
+  const list = DEALS.filter(d => f === "all" || d.cat === f);
   document.getElementById("dealGrid").innerHTML = list.map(d => {
     const [bg, fg] = COLORS[d.cat] || ["#f5f5f4", "#525252"];
     return `<div class="info-card" style="position:relative">
