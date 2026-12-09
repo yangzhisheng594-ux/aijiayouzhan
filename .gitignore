@@ -1,12 +1,15 @@
 # ===== 密钥与私有配置（绝不提交）=====
 server/.env
-server/patrol/config.yaml
+server/ops-agent/config.yaml
+server/ops-agent/state.json
+server/ops-agent/incidents.jsonl
 **/*.key
 **/*.pem
 
-# ===== 运行产物 =====
+# ===== 运行产物（数据库 / 日志 / 缓存）=====
 server/data/
-server/patrol/patrol.log
+server/app/app.db*
+server/ops-agent/*.log
 server/deals/deals.log
 **/__pycache__/
 *.pyc

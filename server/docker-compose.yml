@@ -1,21 +1,45 @@
-# New API 网关 · docker-compose
+# AI 加油站 · 一期后端 docker-compose
 # 用法（香港轻量服务器，宝塔装好 Docker 后）:
 #   cd /www/aijiayouzhan/server && bash install.sh
-# 默认端口 3000，用 Nginx/宝塔反代到 api.aijiayouzhan.com 并挂 SSL。
-# 密钥等环境变量从同目录 .env 读取（.env.example 为模板，真实值不提交）。
+# 两个服务：
+#   site-api  站点后端（账号/金币/抽签 API），127.0.0.1:8787，Nginx 反代 /api/   ← 必装
+#   new-api   New API 网关，127.0.0.1:3000，Nginx 反代 api.aijiayouzhan.com        ← 上 API 时再启用
+# 密钥从同目录 .env 读取（.env.example 为模板，真实值不提交）。
 
 services:
-  new-api:
-    image: calciumion/new-api:latest
-    container_name: new-api
+  site-api:
+    image: python:3.12-alpine
+    container_name: aijyz-site-api
     restart: always
+    command: python3 /app/server.py --listen 0.0.0.0:8787 --db /data/app.db
+    working_dir: /app
     ports:
-      - "127.0.0.1:3000:3000"      # 只监听本机，由 Nginx 反代对外
-    env_file: .env
+      - "127.0.0.1:8787:8787"
+    environment:
+      DB_PATH: /data/app.db
+      COOKIE_SECURE: "1"                 # 走 https 时必须为 1
+      LOTTERY_END: "2026-12-28T20:00:00+08:00"
     volumes:
+      - ./app:/app:ro
       - ./data:/data
     healthcheck:
-      test: ["CMD-SHELL", "wget -q -O - http://localhost:3000/api/status | grep -q success"]
+      test: ["CMD", "python3", "-c", "import urllib.request,sys;sys.exit(0 if urllib.request.urlopen('http://127.0.0.1:8787/api/health',timeout=5).status==200 else 1)"]
       interval: 30s
       timeout: 10s
       retries: 3
+
+  # API 业务上线时再去掉下面的注释（并先配好 .env）
+  # new-api:
+  #   image: calciumion/new-api:latest
+  #   container_name: new-api
+  #   restart: always
+  #   ports:
+  #     - "127.0.0.1:3000:3000"
+  #   env_file: .env
+  #   volumes:
+  #     - ./data:/data
+  #   healthcheck:
+  #     test: ["CMD-SHELL", "wget -q -O - http://localhost:3000/api/status | grep -q success"]
+  #     interval: 30s
+  #     timeout: 10s
+  #     retries: 3

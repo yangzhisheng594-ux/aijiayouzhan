@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # AI 加油站 · 一键安装（在香港轻量服务器上执行，root 或 sudo）
 # 用法: bash install.sh
-#   1) 装 Docker(缺则装)  2) 起 New API  3) 装巡检/情报 crontab
+#   1) 装 Docker(缺则装)  2) 起站点后端(账号/金币/抽签 API)  3) 装运维 Agent 与情报定时任务
 set -euo pipefail
 
 BASE_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
@@ -15,25 +15,26 @@ fi
 docker compose version >/dev/null 2>&1 || { echo "需要 Docker Compose v2"; exit 1; }
 
 echo "==> [2/4] 初始化配置"
-[ -f .env ] || { cp .env.example .env; sed -i "s/CHANGE_ME_RANDOM_SECRET/$(openssl rand -hex 32)/" .env; echo "   已生成 .env（含随机 SESSION_SECRET）"; }
-[ -f patrol/config.yaml ] || cp patrol/config.example.yaml patrol/config.yaml
-
-echo "==> [3/4] 启动 New API"
+[ -f ops-agent/config.yaml ] || cp ops-agent/config.example.yaml ops-agent/config.yaml
 mkdir -p data
-docker compose up -d
-echo "   New API: http://127.0.0.1:3000  (待 Nginx 反代 api.aijiayouzhan.com)"
+
+echo "==> [3/4] 启动站点后端"
+docker compose up -d site-api
+sleep 2
+curl -fsS http://127.0.0.1:8787/api/health >/dev/null && echo "   站点 API 正常: http://127.0.0.1:8787 (Nginx 反代 /api/)" \
+  || echo "   站点 API 还没就绪，稍后用 docker compose logs site-api 查看"
 
 echo "==> [4/4] 注册定时任务"
-CRON_LINE_PATROL="*/5 * * * * cd $BASE_DIR/patrol && python3 patrol.py >> patrol.log 2>&1"
-CRON_LINE_DEALS="0 */6 * * * cd $BASE_DIR/deals && python3 generate_deals.py >> deals.log 2>&1"
-CRON_LINE_DAILY="0 9 * * * cd $BASE_DIR/patrol && python3 patrol.py --daily >> patrol.log 2>&1"
+CRON_OPS="*/5 * * * * cd $BASE_DIR/ops-agent && python3 ops_agent.py --once >> ops.log 2>&1"
+CRON_OPS_DAILY="0 9 * * * cd $BASE_DIR/ops-agent && python3 ops_agent.py --daily >> ops.log 2>&1"
+CRON_DEALS="0 */6 * * * cd $BASE_DIR/deals && python3 generate_deals.py >> deals.log 2>&1"
 ( crontab -l 2>/dev/null | grep -v "aijiayouzhan/server" ; \
-  echo "$CRON_LINE_PATROL"; echo "$CRON_LINE_DEALS"; echo "$CRON_LINE_DAILY" ) | crontab -
-echo "   巡检: 每5分钟 · 情报: 每6小时 · 日报: 每天9点"
+  echo "$CRON_OPS"; echo "$CRON_OPS_DAILY"; echo "$CRON_DEALS" ) | crontab -
+echo "   运维 Agent: 每5分钟巡检 + 每天9点日报 · 情报: 每6小时"
 
 echo
 echo "✅ 完成。接下来:"
-echo "   1. 按 nginx/aijiayouzhan.conf 在宝塔建两个站点(主站静态 + api 反代)"
-echo "   2. 前台文件部署到 /www/aijiayouzhan/site (git clone 后 cp 排除 server/)"
-echo "   3. 填 patrol/config.yaml 的推送方式和 NewAPI 令牌"
-echo "   4. New API 后台配上家渠道, 按上家折扣价折算倍率再上浮 25-40%"
+echo "   1. 按 nginx/aijiayouzhan.conf 建主站(静态 + /api/ 反代)并申请 SSL"
+echo "   2. 前台文件部署到 /www/aijiayouzhan/site（仓库根目录除 server/ 外的全部文件）"
+echo "   3. 改前台 assets/site.js 的 SHOP_URL（店铺链接）与开奖时间"
+echo "   4. 填 ops-agent/config.yaml 的推送渠道；回填订单核实用: docker compose exec site-api python3 admin.py pending"
