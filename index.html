@@ -3,354 +3,148 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>AI 加油站｜AI 新手一站式基地：免费算力、工具与教程</title>
-<meta name="description" content="AI 加油站：免费领算力、装工具、学教程，一站备齐。">
+<title>AI 加油站｜AI 新手一站式基地：免费领算力、算力特惠、金币中心</title>
+<meta name="description" content="AI 加油站：免费领各家官方算力，低价买 ChatGPT 会员与接码服务，每日打卡攒金币抽 AI 会员。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E⛽%3C/text%3E%3C/svg%3E">
 <link rel="stylesheet" href="assets/style.css">
-<style>
-/* ===== 像素级复刻 aibotone 首页版式（V2 基线） ===== */
-:root{
-  --ink:#18212b; --muted:#6b7280; --line:#e6e9ee; --soft:#f5f8fa;
-  --green:#16a34a; --green-d:#12813c; --gold:#f59e0b; --blue:#3b82f6; --pink:#ec4899;
-}
-body{background:linear-gradient(175deg,#eaf8ee 0%,#eef5ea 34%,#e9f2fb 72%,#e7f0fb 100%);color:var(--ink)}
-h1,h2,h3{letter-spacing:-.02em}
-
-/* 顶栏 */
-.site-head{position:sticky;top:0;z-index:60;background:rgba(255,255,255,.86);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
-.site-head .wrap{display:flex;align-items:center;gap:18px;height:62px}
-.brand{display:flex;align-items:center;gap:10px;font-weight:900;font-size:17.5px}
-.brand .mark{width:36px;height:36px;border-radius:10px;background:linear-gradient(135deg,#16a34a,#0ea5e9);
-  color:#fff;display:flex;align-items:center;justify-content:center;font-size:19px}
-.brand small{display:block;font-size:11px;color:var(--muted);font-weight:600;line-height:1.25}
-.menu{display:flex;gap:2px}
-.menu a{padding:8px 13px;border-radius:10px;font-size:14px;font-weight:600;color:#3d4653}
-.menu a:hover{background:var(--soft)}
-.menu .tag-new{background:var(--pink);color:#fff;font-size:10px;font-weight:800;border-radius:7px;padding:1.5px 6px;margin-left:4px;vertical-align:2px}
-.head-right{margin-left:auto;display:flex;gap:8px;align-items:center}
-.btn-mini{font-size:13px;font-weight:700;border-radius:10px;padding:8px 14px;border:1.5px solid var(--line);background:#fff;color:var(--ink);cursor:pointer}
-.btn-mini.dark{background:var(--ink);color:#fff;border-color:var(--ink)}
-@media(max-width:900px){.menu{display:none}}
-
-/* 公告条 */
-.notice-bar{margin-top:14px}
-.notice-bar .inner{display:flex;align-items:center;justify-content:space-between;gap:12px;background:rgba(255,255,255,.7);
-  border:1px solid var(--line);border-radius:999px;padding:9px 18px;font-size:13px;color:var(--muted)}
-.notice-bar b{color:var(--ink)}
-
-/* 主标题区 */
-.hero-top{text-align:center;padding:44px 0 8px}
-.hero-top h1{font-size:34px;font-weight:900;line-height:1.3}
-.hero-top h1 .accent{color:var(--green)}
-.hero-top p{margin-top:10px;color:var(--muted);font-size:15px}
-.scene-chips{display:flex;gap:10px;justify-content:center;margin-top:18px;flex-wrap:wrap}
-.scene-chips span{background:#fff;border:1px solid var(--line);border-radius:999px;padding:8px 16px;font-size:13.5px;font-weight:600;cursor:pointer}
-.scene-chips span:hover{border-color:var(--green);color:var(--green)}
-
-/* 月度福利 */
-.lottery{max-width:860px;margin:26px auto 0;background:#fff;border:1.5px solid var(--line);border-radius:22px;
-  padding:26px 30px;box-shadow:0 18px 50px rgba(22,101,52,.09);position:relative;text-align:center}
-.lottery h2{font-size:20px;font-weight:900}
-.lottery .rule{font-size:12.5px;color:var(--muted);margin-top:6px}
-.countdown{display:flex;gap:8px;justify-content:center;margin-top:14px;align-items:center;font-size:13px;color:var(--muted)}
-.cd-box{background:var(--ink);color:#fff;border-radius:10px;padding:8px 12px;font-weight:800;font-size:18px;min-width:52px}
-.lottery .status{margin-top:12px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
-.lottery .status span{background:var(--soft);border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:12.5px;font-weight:700}
-.prizes{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:16px}
-@media(max-width:720px){.prizes{grid-template-columns:1fr}}
-.prize{border:1.5px dashed var(--line);border-radius:16px;padding:14px;text-align:left}
-.prize h3{font-size:14px;font-weight:800}
-.prize .src{font-size:11.5px;color:var(--muted);margin-top:3px}
-.prize .val{margin-top:8px;font-weight:900;color:var(--gold);font-size:15px}
-.lottery .actions{margin-top:16px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
-
-/* 方案机 */
-.machine{max-width:920px;margin:30px auto 0;background:#fff;border:1.5px solid var(--line);border-radius:24px;padding:28px;box-shadow:0 18px 50px rgba(59,130,246,.08)}
-.machine h2{font-size:22px;font-weight:900;text-align:center}
-.machine .q{margin-top:8px;text-align:center;color:var(--muted);font-size:14px}
-.type-line{margin:16px auto 0;max-width:560px;background:var(--soft);border:1.5px solid var(--line);border-radius:14px;
-  padding:14px 18px;text-align:center;font-size:15px;font-weight:600;min-height:52px}
-.type-line .caret{display:inline-block;width:2px;height:1.1em;background:var(--green);vertical-align:-3px;margin-left:2px;animation:blink 1s steps(1) infinite}
-@keyframes blink{50%{opacity:0}}
-.slot-tags{display:flex;gap:8px;justify-content:center;margin-top:14px;flex-wrap:wrap}
-.slot-tags button{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:8px 15px;font-size:13px;font-weight:700;cursor:pointer}
-.slot-tags button:hover{border-color:var(--blue);color:var(--blue)}
-.slot-face{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;margin-top:20px}
-@media(max-width:720px){.slot-face{grid-template-columns:1fr}}
-.slot-col{border:1.5px solid var(--line);border-radius:16px;padding:14px;text-align:center}
-.slot-col h4{font-size:11px;font-weight:900;color:var(--muted);letter-spacing:.14em}
-.slot-col .val{margin-top:10px;font-size:15px;font-weight:800;background:var(--soft);border-radius:10px;padding:12px 8px;min-height:46px}
-.slot-ctrl{display:flex;gap:10px;justify-content:center;margin-top:18px;flex-wrap:wrap}
-.lever{width:64px;height:64px;border-radius:50%;border:none;background:var(--gold);color:#fff;font-weight:900;
-  font-size:14px;cursor:pointer;box-shadow:0 8px 20px rgba(245,158,11,.4);transition:.15s}
-.lever:active{transform:scale(.94)}
-.machine .hint{margin-top:12px;text-align:center;font-size:12px;color:var(--muted)}
-
-/* 入口卡 */
-.entries{max-width:1080px;margin:34px auto 0;padding:0 24px}
-.entries>.head{text-align:center;margin-bottom:18px}
-.entries>.head h2{font-size:24px;font-weight:900}
-.entry-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
-@media(max-width:900px){.entry-grid{grid-template-columns:1fr 1fr}}
-@media(max-width:600px){.entry-grid{grid-template-columns:1fr}}
-.entry-card{background:#fff;border:1.5px solid var(--line);border-radius:18px;padding:22px;transition:.18s;position:relative}
-.entry-card:hover{transform:translateY(-3px);border-color:var(--green);box-shadow:0 10px 28px rgba(22,101,52,.12)}
-.entry-card .big{font-size:26px}
-.entry-card h3{font-size:16.5px;font-weight:900;margin-top:8px}
-.entry-card p{font-size:13px;color:var(--muted);margin-top:6px;min-height:2.5em}
-.entry-card .pill{display:inline-block;margin-top:10px;background:#f0fdf4;color:var(--green);font-size:12px;font-weight:800;border-radius:999px;padding:5px 12px}
-.entry-card .go{position:absolute;right:18px;bottom:18px;font-weight:800;color:var(--green);font-size:14px}
-.entry-card.farm{background:linear-gradient(120deg,#0f172a,#1e293b);color:#fff;border-color:transparent}
-.entry-card.farm p,.entry-card.farm .pill{color:#cbd5e1;background:rgba(255,255,255,.12)}
-.entry-card.farm .go{color:#fbbf24}
-
-/* 新手三步走 */
-.steps3{max-width:960px;margin:44px auto 0;padding:0 24px}
-.steps3>.head{text-align:center;margin-bottom:20px}
-.steps3>.head .k{font-size:12px;font-weight:900;color:var(--green);letter-spacing:.2em}
-.steps3>.head h2{font-size:24px;font-weight:900;margin-top:6px}
-.steps3 .sub{text-align:center;color:var(--muted);font-size:14px;margin-top:8px}
-.step-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-@media(max-width:800px){.step-grid{grid-template-columns:1fr}}
-.step-card{background:#fff;border:1.5px solid var(--line);border-radius:18px;padding:24px;position:relative}
-.step-card .n{width:40px;height:40px;border-radius:12px;background:var(--ink);color:#fff;font-weight:900;
-  display:flex;align-items:center;justify-content:center;font-size:18px}
-.step-card h3{font-size:16.5px;font-weight:900;margin-top:14px}
-.step-card p{font-size:13.5px;color:var(--muted);margin-top:6px}
-.step-card .meta{margin-top:14px;display:flex;justify-content:space-between;align-items:center;font-size:12.5px}
-.step-card .meta .t{color:var(--muted)}
-.step-card .meta a{color:var(--green);font-weight:800}
-
-/* 大 CTA */
-.final-cta{max-width:960px;margin:44px auto 0;padding:0 24px}
-.final-cta .box{background:linear-gradient(120deg,#12813c,#0ea5e9);border-radius:24px;color:#fff;text-align:center;padding:44px 24px}
-.final-cta h2{font-size:26px;font-weight:900}
-.final-cta p{margin-top:8px;font-size:14px;opacity:.92}
-.final-cta .btns{margin-top:20px;display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
-.final-cta .btns a{background:#fff;color:var(--green-d);font-weight:900;border-radius:12px;padding:13px 22px;font-size:14.5px}
-.final-cta .btns a.ghost{background:rgba(255,255,255,.16);color:#fff}
-
-/* 页脚 */
-.site-foot{margin-top:52px;border-top:1px solid var(--line);background:rgba(255,255,255,.6);padding:34px 0}
-.site-foot .row{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;font-size:12.5px;color:var(--muted)}
-.site-foot a{color:var(--ink);font-weight:700;margin-left:14px}
-
-/* 悬浮金币 + 侧栏 */
-.coin{position:fixed;right:22px;bottom:96px;width:54px;height:54px;border-radius:50%;border:none;cursor:pointer;
-  background:radial-gradient(circle at 34% 30%,#fde68a,#f59e0b);font-size:24px;box-shadow:0 8px 20px rgba(245,158,11,.45);z-index:70}
-.coin-count{position:fixed;right:16px;bottom:78px;background:var(--ink);color:#fff;font-size:12px;font-weight:800;
-  border-radius:999px;padding:5px 12px;z-index:70}
-.side-draw{position:fixed;right:16px;top:44%;display:grid;gap:10px;z-index:70}
-.side-draw .sd{background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;font-size:12.5px;
-  font-weight:800;text-align:center;cursor:pointer;box-shadow:0 6px 16px rgba(0,0,0,.08)}
-.side-draw .sd:hover{border-color:var(--gold)}
-@media(max-width:1100px){.side-draw{display:none}}
-.pop{position:fixed;left:50%;bottom:26px;transform:translateX(-50%);background:var(--ink);color:#fff;border-radius:999px;
-  padding:10px 20px;font-size:13px;font-weight:700;z-index:80;opacity:0;pointer-events:none;transition:.25s}
-.pop.show{opacity:1}
-</style>
 </head>
 <body data-page="index.html">
 
-<!-- ===== 顶栏 ===== -->
-<div class="site-head"><div class="wrap">
-  <a class="brand" href="index.html">
-    <span class="mark">⛽</span>
-    <span>AI 加油站<small>aijiayouzhan.com</small></span>
-  </a>
-  <div class="menu">
-    <a href="index.html">首页</a>
-    <a href="deals.html">白嫖算力</a>
-    <a href="tutorial.html">免费下载</a>
-    <a href="deals.html">AI 信息差</a>
-    <a href="about.html">环境检测</a>
-    <a href="member.html">算力特惠</a>
-    <a href="account.html">金币中心<span class="tag-new">新</span></a>
-  </div>
-  <div class="head-right">
-    <button class="btn-mini">⭐ 收藏</button>
-    <button class="btn-mini dark">登录 / 注册</button>
-  </div>
-</div></div>
-
 <!-- ===== 公告条 ===== -->
 <div class="wrap notice-bar"><div class="inner">
-  <span>本站由 <b>Claude + Codex</b> 自动开发迭代，由 <b>DeepSeek + Qwen</b> 自动审核运营</span>
+  <span>加油站开张：店铺付款后回填订单号，<b>实付 1 元 = 1 金币</b>，金币用于月度抽签</span>
   <span>⛽ 今天也要加满油</span>
 </div></div>
 
 <!-- ===== 主标题 ===== -->
 <div class="wrap hero-top">
-  <h1>AI 加油站：新手一站式基地，<span class="accent">免费领算力、装工具、学教程</span></h1>
+  <h1>AI 加油站：新手一站式基地，<span class="accent">免费领算力、低价开会员</span></h1>
   <p>每天逛一逛，AI 不花钱；要买要接，价格透明。</p>
-  <div class="scene-chips" id="sceneChips">
+  <div class="scene-chips">
     <span>✍️ 写文案</span><span>🎬 做视频</span><span>🎨 画图片</span>
     <span>💻 写代码</span><span>📊 做表格</span><span>📈 做复盘</span>
   </div>
 </div>
 
-<!-- ===== 月度福利 ===== -->
+<!-- ===== 月度福利：真实奖池 ===== -->
 <div class="wrap"><div class="lottery">
-  <h2>⛽ 油 Token 月度福利活动</h2>
-  <p class="rule">使用站内积分参与本期抽选。未获奖时，参与积分自动解冻。</p>
-  <div class="countdown">距离计划公布还有
-    <span class="cd-box" id="cdD">--</span>天
-    <span class="cd-box" id="cdH">--</span>时
-    <span class="cd-box" id="cdM">--</span>分
+  <h2>🎁 本月金币抽签</h2>
+  <p class="rule">做任务攒金币 → 25 日前投币 → 28 日 20:00 开奖 · 按投入数量加权</p>
+  <div class="countdown">
+    <span>距离开奖</span>
+    <span class="cd-box" id="cdD">--</span><span>天</span>
+    <span class="cd-box" id="cdH">--</span><span>时</span>
+    <span class="cd-box" id="cdM">--</span><span>分</span>
   </div>
   <div class="status">
-    <span>2026 年 12 月期 · 参与中</span><span>参与 <b id="pJoin">118</b> 人</span>
-    <span>参与积分总数 <b id="pPts">1,693</b> 枚</span><span>奖品 <b>2</b> 份</span>
+    <span>奖池 <b id="poolCoins">0</b> 枚</span>
+    <span><b id="poolEntries">0</b> 次投币</span>
+    <span><b id="poolUsers">—</b> 人参与</span>
   </div>
   <div class="prizes">
-    <div class="prize"><h3>ChatGPT Plus · 月卡</h3><p class="src">AI 加油站提供 · 确认领奖后按邮件说明领取</p><div class="val">¥138 × 1</div></div>
-    <div class="prize"><h3>大模型 Token 号</h3><p class="src">订阅服务商赞助 · 第三方提供</p><div class="val">¥30 × 1</div></div>
-    <div class="prize"><h3>＋ 品牌奖品</h3><p class="src">虚位以待 · 算力 / 硬件 / 会员提供活动奖品</p><div class="val">招募中</div></div>
+    <div class="prize"><h3>一等奖 · 1 名</h3><div class="src">ChatGPT Plus 月卡</div><div class="val">价值 ¥128</div></div>
+    <div class="prize"><h3>二等奖 · 2 名</h3><div class="src">谷歌成品 Plus 月卡</div><div class="val">价值 ¥56.4</div></div>
+    <div class="prize"><h3>三等奖 · 5 名</h3><div class="src">OpenAI Codex 接码</div><div class="val">价值 ¥6</div></div>
   </div>
   <div class="actions">
-    <button class="btn-mini dark">新用户注册送 1 金币，登录参与</button>
-    <button class="btn-mini">活动规则</button>
-    <button class="btn-mini">结果公示</button>
+    <a class="btn btn-gold btn-lg" href="coins.html">去做任务攒金币</a>
+    <a class="btn btn-ghost" href="about.html#draw">开奖规则</a>
   </div>
 </div></div>
 
 <!-- ===== 方案机 ===== -->
 <div class="wrap"><div class="machine">
-  <h2>今天想用 AI 做点什么？</h2>
-  <p class="q">说一句你想做的事，摇出一组 Agent、模型和 Skill，作为上手参考。</p>
+  <h2>今天想让 AI 帮你干什么？</h2>
+  <p class="q">说出来，给你配一套「Agent + 模型 + 技能」</p>
   <div class="type-line"><span id="typed"></span><span class="caret"></span></div>
   <div class="slot-tags">
-    <button>💻 开发</button><button>🎬 做视频</button><button>📈 做交易</button><button>📊 做PPT</button>
-    <button>🎨 做设计</button><button>📗 数据表格</button><button>✍️ 写文案</button><button>🔍 做调研</button><button>🤖 自动化</button>
+    <button type="button">写一份周报</button>
+    <button type="button">把长视频剪成 10 条短视频</button>
+    <button type="button">做一套竞品监控</button>
+    <button type="button">批量修商品图</button>
+    <button type="button">写一个价格爬虫</button>
   </div>
   <div class="slot-face">
-    <div class="slot-col"><h4>AGENT</h4><div class="val" id="slotA">?</div></div>
-    <div class="slot-col"><h4>模型</h4><div class="val" id="slotM">?</div></div>
-    <div class="slot-col"><h4>SKILL</h4><div class="val" id="slotS">?</div></div>
+    <div class="slot-col"><h4>AGENT</h4><div class="val" id="slotA">—</div></div>
+    <div class="slot-col"><h4>MODEL</h4><div class="val" id="slotM">—</div></div>
+    <div class="slot-col"><h4>SKILL</h4><div class="val" id="slotS">—</div></div>
   </div>
   <div class="slot-ctrl">
-    <button class="btn-mini" onclick="spin(false)">⬇️ 下载 Agent</button>
-    <button class="btn-mini" onclick="spin(false)">🎁 领免费算力</button>
-    <button class="btn-mini" onclick="spin(false)">🧩 找 SKILL</button>
-    <button class="lever" onclick="spin(true)">SPIN</button>
+    <button class="lever" id="lever" type="button">摇一摇</button>
+    <a class="btn btn-primary" href="deals.html">先去领免费算力</a>
   </div>
-  <p class="hint">输入你想做的事或点上面的标签 · 拉下拉杆 / 按 SPIN，摇出最佳方案</p>
+  <p class="hint">方案仅作搭配参考，模型与技能以各平台实际提供为准。</p>
 </div></div>
 
-<!-- ===== 六大入口卡 ===== -->
+<!-- ===== 六大入口 ===== -->
 <div class="entries">
-  <div class="head"><h2>选择你的入口</h2></div>
+  <div class="head"><h2>从哪开始都行</h2></div>
   <div class="entry-grid">
-    <a class="entry-card" href="deals.html"><div class="big">🎁</div><h3>白嫖算力</h3>
-      <p>找千问、DeepSeek、Kimi 等模型的官方免费额度。每天打卡集卡，还能领金币。</p>
-      <span class="pill">1.3 亿 Token 免费领</span><span class="go">去领免费算力 →</span></a>
-    <a class="entry-card" href="api.html"><div class="big">🌐</div><h3>找算力</h3>
-      <p>把 AI 会员月卡、模型 API 和云 GPU 放在一起，按需要比较供应商和套餐。</p>
-      <span class="pill">月卡 · API · 云 GPU</span><span class="go">去找算力 →</span></a>
-    <a class="entry-card" href="tutorial.html"><div class="big">📦</div><h3>免费下载 AI 资源</h3>
-      <p>AI Agent 安装包、Skill 合集、视频提示词和小工具，免登录下载。</p>
-      <span class="pill">4 套精选资源</span><span class="go">去下载 →</span></a>
-    <a class="entry-card" href="deals.html"><div class="big">🔎</div><h3>AI 信息差</h3>
-      <p>一条时间线看 AI 新消息、实用教程和社区作品，也可以分享你的发现。</p>
-      <span class="pill">动态 · 教程 · 作品</span><span class="go">去看 AI 信息 →</span></a>
-    <a class="entry-card" href="account.html"><div class="big">🪙</div><h3>邀请好友赚油 Token</h3>
-      <p>分享你的专属链接。符合条件的好友注册后，双方都能获得金币。</p>
-      <span class="pill">100 枚起 · 邀请奖励</span><span class="go">去邀请好友 →</span></a>
-    <a class="entry-card farm" href="#"><div class="big">🚜</div><h3>算力农场（占位）</h3>
-      <p>租机位、放显卡、偷好友算力。此模块按需求稿二期再决定去留。</p>
-      <span class="pill">新玩法 · 占位展示</span><span class="go">查看 →</span></a>
+    <a class="entry-card" href="deals.html"><div class="big">🎁</div><h3>白嫖算力</h3><p>各家官方免费额度与每日签到，每天更新，不花一分钱先用起来。</p><span class="pill">每天可领</span><span class="go">去领取 →</span></a>
+    <a class="entry-card" href="member.html"><div class="big">💳</div><h3>算力特惠</h3><p>ChatGPT Plus 月卡、Pro 月卡、成品号、接码，店铺自动发卡。</p><span class="pill">付款即发</span><span class="go">去看看 →</span></a>
+    <a class="entry-card gold" href="coins.html"><div class="big">🪙</div><h3>金币中心</h3><p>打卡、邀请、消费回填都能攒金币，攒够了投进月度抽签。</p><span class="pill">注册即送</span><span class="go">去攒金币 →</span></a>
+    <a class="entry-card" href="tutorial.html"><div class="big">📖</div><h3>上手教程</h3><p>怎么买、怎么开通、怎么拿金币返现，一步一步写给新手。</p><span class="pill">5 分钟看懂</span><span class="go">去看教程 →</span></a>
+    <a class="entry-card" href="env-check.html"><div class="big">🛡️</div><h3>环境检测</h3><p>30 秒看看浏览器环境有没有风控风险，附整改建议。</p><span class="pill">本机检测</span><span class="go">去检测 →</span></a>
+    <a class="entry-card" href="about.html"><div class="big">💬</div><h3>关于 / 售后</h3><p>常见问题、售后规则、隐私说明与开奖公示。</p><span class="pill">有问题看这里</span><span class="go">去看看 →</span></a>
   </div>
 </div>
 
 <!-- ===== 新手三步走 ===== -->
 <div class="steps3">
-  <div class="head"><div class="k">新手路线</div><h2>新手三步走：领算力 → 装工具 → 做作品</h2>
-    <p class="sub">每一步都有现成的入口，照着做，一个下午就能用 AI 做出第一个成果。</p></div>
+  <div class="head"><div class="k">NEW HERE</div><h2>第一次来？三步走</h2></div>
+  <p class="sub">不用注册也能逛；想攒金币再注册。</p>
   <div class="step-grid">
-    <div class="step-card"><span class="n">1</span><h3>免费领算力</h3>
-      <p>注册阿里云等平台，领 1.3 亿免费 Token，拿到你的 API Key。</p>
-      <div class="meta"><span class="t">⏱ 约 5 分钟</span><a href="deals.html">去领取 →</a></div></div>
-    <div class="step-card"><span class="n">2</span><h3>装好 AI 工具</h3>
-      <p>领取全套安装包，装上常用 CLI 和客户端，把 Key 填进去。</p>
-      <div class="meta"><span class="t">⏱ 约 10 分钟</span><a href="tutorial.html">领安装包 →</a></div></div>
-    <div class="step-card"><span class="n">3</span><h3>跟着教程做作品</h3>
-      <p>在 AI 信息差选一篇教程，跟着练习，做出你的第一个作品。</p>
-      <div class="meta"><span class="t">⏱ 约 1 小时</span><a href="deals.html">挑一篇教程 →</a></div></div>
+    <div class="step-card"><div class="n">1</div><h3>先白嫖</h3><p>去「白嫖算力」把能领的免费额度领一遍，够用一阵子。</p><div class="meta"><span class="t">约 5 分钟</span><a href="deals.html">去领 →</a></div></div>
+    <div class="step-card"><div class="n">2</div><h3>不够再买</h3><p>要稳定的会员或接码，去「算力特惠」，付款后自动发卡。</p><div class="meta"><span class="t">按需</span><a href="member.html">去看看 →</a></div></div>
+    <div class="step-card"><div class="n">3</div><h3>顺手攒金币</h3><p>注册后每天打卡，买了东西回填订单号，金币拿去抽签。</p><div class="meta"><span class="t">每天 10 秒</span><a href="coins.html">去打卡 →</a></div></div>
   </div>
 </div>
 
-<!-- ===== 大 CTA ===== -->
+<!-- ===== 底部 CTA ===== -->
 <div class="final-cta"><div class="box">
-  <h2>别让 AI 把你落下，今天就开始</h2>
-  <p>先把免费的算力和工具领回家，剩下的跟着小油一步步来。</p>
-  <div class="btns"><a href="deals.html">🎁 免费领 1.3 亿 Token</a><a class="ghost" href="tutorial.html">📦 领全套安装包</a></div>
+  <h2>把 AI 用起来，才是正经事</h2>
+  <p>先领免费额度，不够再买，买了还能攒金币。</p>
+  <div class="btns"><a href="deals.html">领免费算力</a><a class="ghost" href="coins.html">攒金币抽会员</a></div>
 </div></div>
 
-<!-- ===== 页脚 ===== -->
-<div class="site-foot"><div class="wrap"><div class="row">
-  <span>AI 加油站 · AI 新手一站式基地</span>
-  <span>免费额度来自各平台官方活动，额度与规则以平台页面为准。网盘资源请及时转存。
-    <a href="member.html">算力特惠</a><a href="tutorial.html">免费下载</a><a href="deals.html">找算力</a><a href="about.html">隐私说明</a></span>
-</div></div></div>
-
-<!-- 悬浮金币 / 侧栏 -->
-<button class="coin" id="coinBtn">🪙</button>
-<div class="coin-count" id="coinCount">+0</div>
-<div class="side-draw">
-  <div class="sd">👇 抽</div>
-  <div class="sd">🏆 排行榜</div>
-  <div class="sd">🛒 本站好物</div>
-</div>
-<div class="pop" id="pop"></div>
-
+<script src="assets/site.js"></script>
+<script src="assets/coins.js"></script>
 <script>
-/* ===== 倒计时：本期 12 月 28 日 20:00 公布 ===== */
-function tick(){
-  const end = new Date("2026-12-28T20:00:00+08:00") - Date.now();
-  if(end <= 0){document.querySelector(".countdown").textContent = "本期结果已公布";return}
-  const d = Math.floor(end/864e5), h = Math.floor(end%864e5/36e5), m = Math.floor(end%36e5/6e4);
-  cdD.textContent = d; cdH.textContent = h; cdM.textContent = m;
+/* ===== 倒计时（到 SITE.LOTTERY_END） ===== */
+function tickCountdown(){
+  const end = new Date(SITE.LOTTERY_END).getTime(), diff = end - Date.now();
+  const pad = n => String(Math.max(0, n)).padStart(2, "0");
+  const d = Math.floor(diff / 864e5), h = Math.floor(diff % 864e5 / 36e5), m = Math.floor(diff % 36e5 / 6e4);
+  ["cdD", "cdH", "cdM"].forEach((id, i) => { const el = document.getElementById(id); if (el) el.textContent = [pad(d), pad(h), pad(m)][i]; });
 }
-tick(); setInterval(tick, 30000);
+tickCountdown(); setInterval(tickCountdown, 30000);
 
 /* ===== 打字机 ===== */
-const LINES = ["我想做个小红书爆款视频","帮我做一份路演 PPT","给团队周报自动做复盘","写一个爬虫监控价格"];
-let li=0, ci=0;
-function type(){
-  const s = LINES[li];
-  typed.textContent = s.slice(0, ++ci);
-  if(ci < s.length) setTimeout(type, 90);
-  else setTimeout(()=>{ci=0; li=(li+1)%LINES.length; type()}, 2200);
-}
-type();
+const LINES = ["写一份周报，顺便做三张图", "把 2 小时的录播剪成 10 条短视频", "做一个竞品价格监控，每天早上发我",
+  "把 200 张商品图统一修成白底", "帮我准备明天的路演 PPT", "给团队周报自动做复盘", "写一个爬虫监控价格"];
+let li = 0, ci = 0;
+(function type(){
+  const el = document.getElementById("typed"), s = LINES[li];
+  el.textContent = s.slice(0, ++ci);
+  if (ci < s.length) setTimeout(type, 90);
+  else setTimeout(() => { ci = 0; li = (li + 1) % LINES.length; type(); }, 2200);
+})();
 
 /* ===== 方案机 ===== */
-const AGENTS=["WorkBuddy 助手","浏览器自动化","论文研读 Agent","竞品监控 Agent","剪辑流水线"];
-const MODELS=["DeepSeek V3","Qwen-Max","GLM-4.7","Claude Sonnet","GPT-5.2","Kimi"];
-const SKILLS=["PPT 大纲生成","表格清洗","爆款标题库","长文摘要","代码审查","图片批量修"];
+const AGENTS = ["WorkBuddy 助手", "浏览器自动化", "论文研读 Agent", "竞品监控 Agent", "剪辑流水线"];
+const MODELS = ["DeepSeek V3", "Qwen-Max", "GLM-4.7", "Claude Sonnet", "GPT-5.2", "Kimi"];
+const SKILLS = ["PPT 大纲生成", "表格清洗", "爆款标题库", "长文摘要", "代码审查", "图片批量修"];
+const r = a => a[Math.floor(Math.random() * a.length)];
 function spin(){
-  const r=a=>a[Math.floor(Math.random()*a.length)];
-  let n=0;
-  const iv=setInterval(()=>{
-    slotA.textContent=r(AGENTS); slotM.textContent=r(MODELS); slotS.textContent=r(SKILLS);
-    if(++n>10){clearInterval(iv);
-      slotA.textContent=r(AGENTS); slotM.textContent=r(MODELS); slotS.textContent=r(SKILLS);}
-  },80);
+  let n = 0;
+  const iv = setInterval(() => {
+    slotA.textContent = r(AGENTS); slotM.textContent = r(MODELS); slotS.textContent = r(SKILLS);
+    if (++n > 12) { clearInterval(iv); toast("摇出方案了，去领算力试试 →"); }
+  }, 80);
 }
-
-/* ===== 悬浮金币连点 ===== */
-let coins=0, streak=0, last=0;
-document.getElementById("coinBtn").addEventListener("click",()=>{
-  const now=Date.now(); streak = now-last<800 ? streak+1 : 1; last=now;
-  coins += streak>=10 ? 3 : streak>=5 ? 2 : 0;   // 连点 5 下领 2 枚，10 下再领 3 枚
-  if(streak===5){coins+=2; toast("🪙 连点 5 下，+2 金币！")}
-  if(streak===10){coins+=3; toast("🪙 连点 10 下，再 +3 金币！")}
-  document.getElementById("coinCount").textContent = "+"+coins;
-});
-let popTimer;
-function toast(msg){
-  const p=document.getElementById("pop"); p.textContent=msg; p.classList.add("show");
-  clearTimeout(popTimer); popTimer=setTimeout(()=>p.classList.remove("show"),1800);
-}
+document.querySelectorAll(".slot-tags button").forEach(b => b.addEventListener("click", () => {
+  document.getElementById("typed").textContent = b.textContent.trim() + "：帮我搞定";
+}));
 </script>
 </body>
 </html>

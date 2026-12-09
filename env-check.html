@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>环境检测 · AI 加油站</title>
+<meta name="description" content="30 秒检测你的浏览器环境是否存在 AI 平台风控风险：时区、语言、自动化痕迹、硬件特征，附整改建议。本机检测，不上传数据。">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body data-page="env-check.html">
+
+<div class="wrap"><div class="page-hero">
+  <h1>环境检测</h1>
+  <p>AI 平台会看浏览器环境判断「是不是真人、是不是账号常用地区」。这个工具只读取你浏览器里网页本来就能看到的信息，<b>在本机计算，不上传任何数据</b>，给出风险分和整改建议。</p>
+</div></div>
+
+<section class="block"><div class="wrap">
+  <div class="panel">
+    <div class="score-wrap">
+      <div class="score-ring" id="ring" style="--p:0"><div class="v" id="score">--</div></div>
+      <div style="flex:1;min-width:240px">
+        <h3 id="verdict" style="font-size:18px;font-weight:900">点下面按钮开始检测</h3>
+        <p class="small muted" id="verdictSub">评分越高代表被判定为「异常环境」的可能性越大。仅供参考，不是任何平台的官方判定标准。</p>
+        <div class="row" style="margin-top:12px">
+          <button class="btn btn-accent" id="runBtn" type="button">开始检测</button>
+          <button class="btn btn-ghost" id="copyBtn" type="button" style="display:none">复制结果</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<section class="block" style="padding-top:0"><div class="wrap">
+  <div class="grid-2">
+    <div class="panel"><h3>检测结果</h3><div id="items"><p class="small muted">尚未检测</p></div></div>
+    <div class="panel"><h3>整改建议</h3><div id="tips"><p class="small muted">尚未检测</p></div></div>
+  </div>
+  <div class="notice" style="margin-top:16px">IP 归属地不在这个工具的检测范围内（网页读不到）。请自行确认出口 IP 与账号常用地区一致、且不要频繁切换国家。</div>
+</div></section>
+
+<script src="assets/site.js"></script>
+<script src="assets/coins.js"></script>
+<script>
+(() => {
+  const $ = (id) => document.getElementById(id);
+  const nav = navigator;
+
+  function detect() {
+    const items = [], tips = [];
+    const add = (name, val, pts, tip) => { items.push({ name, val, points: pts }); if (tip) tips.push(tip); };
+
+    // 1. 时区
+    const tz = Intl.DateTimeFormat().resolvedOptions().timeZone || "未知";
+    let tzPts = 0;
+    if (/Shanghai|Urumqi|Chongqing|Harbin/i.test(tz)) { tzPts = 35; tips.push("时区是 " + tz + "。若账号注册地不是中国大陆，先把系统时区改成账号常用地区再登录。"); }
+    else if (!/Hong_Kong|Taipei|Singapore|Tokyo|Seoul|America\//i.test(tz)) { tzPts = 15; tips.push("时区 " + tz + " 不太常见，确认它与账号常用地区一致。"); }
+    add("时区", tz, tzPts);
+
+    // 2. 语言
+    const lang = (nav.languages && nav.languages.join(",")) || nav.language || "未知";
+    let langPts = 0;
+    if (/^zh-CN/i.test(lang)) { langPts = 15; tips.push("浏览器首选语言是简体中文。账号是海外区的话，建议把浏览器语言改成 English（保留中文为第二语言）。"); }
+    else if (/^zh/i.test(lang)) { langPts = 8; }
+    add("语言", lang, langPts);
+
+    // 3. 自动化痕迹
+    const ua = nav.userAgent;
+    let autoPts = 0;
+    if (nav.webdriver) { autoPts += 50; tips.push("navigator.webdriver 为 true：当前浏览器带自动化标记，很多平台会直接判定为脚本。"); }
+    if (/HeadlessChrome|PhantomJS|Electron|puppeteer|playwright|selenium/i.test(ua)) { autoPts += 40; tips.push("User-Agent 里有自动化特征（" + ua.match(/HeadlessChrome|PhantomJS|Electron|puppeteer|playwright|selenium/i)[0] + "），换成普通浏览器。"); }
+    add("自动化痕迹", nav.webdriver ? "webdriver=true" : "未发现", autoPts);
+
+    // 4. 硬件
+    let hwPts = 0, hwTip = "";
+    const cores = nav.hardwareConcurrency || 0, mem = nav.deviceMemory || 0;
+    if (cores && cores <= 2) { hwPts += 10; hwTip = "CPU 核心数只有 " + cores + "，像是一台很弱/虚拟的机器。部分风控会据此扣分。"; }
+    if (mem && mem <= 2) { hwPts += 5; hwTip = hwTip || "内存只有 " + mem + "GB，像虚拟机，容易被扣分。"; }
+    add("硬件特征", `${cores || "?"} 核 / ${mem || "?"}GB`, hwPts, hwTip);
+
+    let scrPts = 0, scrTip = "";
+    const w = screen.width, h = screen.height;
+    if (!w || !h || w < 400) { scrPts = 10; scrTip = "屏幕分辨率异常（" + w + "×" + h + "），像是无头浏览器窗口。"; }
+    add("屏幕", w + "×" + h, scrPts, scrTip);
+
+    // 5. Cookie
+    let ckPts = 0, ckTip = "";
+    if (!nav.cookieEnabled) { ckPts = 20; ckTip = "浏览器禁用了 Cookie，登录态存不住，必然异常。"; }
+    add("Cookie", nav.cookieEnabled ? "已启用" : "已禁用", ckPts, ckTip);
+
+    // 6. 平台
+    const plat = nav.platform || "未知";
+    const platPts = /Win/i.test(plat) ? 0 : 5;
+    add("操作系统", plat, platPts, platPts ? "非 Windows 平台不是问题，但请保持与账号常用设备一致。" : "");
+
+    const score = Math.min(100, items.reduce((s, i) => s + i.points, 0));
+    const level = score >= 60 ? "高风险" : score >= 30 ? "中风险" : "低风险";
+    $("score").textContent = score;
+    $("ring").style.setProperty("--p", score);
+    $("verdict").textContent = level + "：" + score + " 分";
+    $("verdictSub").textContent = score >= 60 ? "建议先按下面的建议整改，再去登录重要账号。" : score >= 30 ? "有几项可以优化，整改后会更稳。" : "环境看起来正常，保持稳定即可。";
+    $("items").innerHTML = items.map(i => `<div class="env-item"><span>${i.name}<div class="small muted" style="word-break:break-all">${String(i.val).replace(/</g, "&lt;")}</div></span><span class="val" style="color:${i.points >= 30 ? "#dc2626" : i.points > 0 ? "#b45309" : "#16a34a"};min-width:60px">${i.points ? "+" + i.points : "正常"}</span></div>`).join("");
+    const tipList = [...tips];
+    if (!/Shanghai|Hong_Kong|Taipei/i.test(tz) && score < 30) tipList.push("环境本身没大问题。接下来只要确认出口 IP 的归属地和稳定性（不要频繁跳国家），基本就够了。");
+    $("tips").innerHTML = tipList.map((t, i) => `<div class="env-item"><span class="n" style="font-weight:800;color:var(--green)">${i + 1}</span><span style="flex:1">${t}</span></div>`).join("") || "<p class='small muted'>没有需要整改的项。</p>";
+    $("copyBtn").style.display = "";
+    window._envResult = `AI 加油站环境检测：${level} ${score} 分\n` + items.map(i => `${i.name}：${i.val}（${i.points ? "+" + i.points : "正常"}）`).join("\n");
+  }
+  $("runBtn").addEventListener("click", detect);
+  $("copyBtn").addEventListener("click", async () => { try { await navigator.clipboard.writeText(window._envResult); toast("结果已复制"); } catch (e) { toast("复制失败，请手动选择文字"); } });
+})();
+</script>
+</body>
+</html>
