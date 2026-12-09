@@ -1,0 +1,154 @@
+# AI 加油站 · 智能运维 Agent 配置模板
+# 复制为 config.yaml 后按需修改；密钥不要提交到仓库
+interval: 300                 # --loop 模式的巡检间隔（秒）；用 crontab 时忽略
+dry_run: false                # true = 只诊断不执行动作（首次上线建议先 true 跑一天）
+state_file: state.json        # 冷却/计数/事件状态（自动生成）
+incident_log: incidents.jsonl # 事件流水（自动生成）
+notify_on_warn: false         # warn 级别是否立即推送（false = 只进日报）
+
+# ---------- 推送渠道（填几个用几个）----------
+notify:
+  serverchan_sendkey: ""      # 微信 Server酱 https://sct.ftqq.com
+  webhook_url: ""             # 企业微信/钉钉/飞书 机器人（POST JSON {"text": ...}）
+  repeat_minutes: 120         # 同一故障 N 分钟内不重复推送
+  smtp:
+    host: ""
+    port: 465
+    user: ""
+    password: ""
+    from: ""
+    to: ""
+    ssl: true
+
+# ---------- LLM 诊断（可选；不配则纯规则引擎）----------
+llm:
+  enabled: false
+  base_url: https://api.aijiayouzhan.com/v1   # 任意 OpenAI 兼容接口，可直接用本站 New API
+  api_key: ""
+  model: deepseek-v3
+  timeout: 30
+  min_confidence: 0.6          # 置信度低于此值不让 LLM 触发动作，只报告
+
+# ---------- 安全闸门 ----------
+limits:
+  action_cooldown_minutes: 30       # 同一动作 N 分钟内只执行一次
+  max_actions_per_action_per_day: 5 # 同一动作每天最多执行次数
+  escalate_after_repeats: 3         # 同一故障出现 N 次且已自愈 N 次 → 熔断转人工
+
+# ---------- 巡检项 ----------
+checks:
+  - name: 主站首页
+    type: http
+    url: https://aijiayouzhan.com/
+    must_contain: "AI 加油站"
+    timeout: 10
+    slow_ms: 3000
+    cert_warn_days: 14
+  - name: 会员页
+    type: http
+    url: https://aijiayouzhan.com/member.html
+    must_contain: "算力特惠"
+    timeout: 10
+  - name: 金币中心
+    type: http
+    url: https://aijiayouzhan.com/coins.html
+    must_contain: "金币中心"
+    timeout: 10
+  - name: 站点后端健康
+    type: http
+    url: https://aijiayouzhan.com/api/health
+    must_contain: '"ok": true'
+    timeout: 10
+  - name: 站点后端容器
+    type: docker
+    container: aijyz-site-api
+    max_restarts: 5
+  - name: 站点后端端口
+    type: tcp
+    host: 127.0.0.1
+    port: 8787
+  # 上 New API 业务时再启用下面四项（并把 rules 里的 NewAPI 规则取消注释）
+  # - name: NewAPI 状态
+  #   type: http
+  #   url: https://api.aijiayouzhan.com/api/status
+  #   must_contain: "success"
+  #   timeout: 10
+  # - name: NewAPI 容器
+  #   type: docker
+  #   container: new-api
+  #   max_restarts: 5
+  - name: 磁盘
+    type: disk
+    path: /
+    warn: 80
+    crit: 90
+  - name: 负载与内存
+    type: load
+    warn_per_core: 2.0
+    mem_warn: 92
+  - name: 站点后端日志异常
+    type: log
+    path: /www/aijiayouzhan/server/data/logs/*.log
+    pattern: "OOM|panic|FATAL|database is locked|too many open files"
+    window_minutes: 10
+    max_hits: 5
+  - name: Nginx
+    type: command
+    command: ["systemctl", "is-active", "--quiet", "nginx"]
+    timeout: 10
+  - name: Docker 服务
+    type: command
+    command: ["systemctl", "is-active", "--quiet", "docker"]
+    timeout: 10
+
+# ---------- 修复动作（白名单：LLM 和规则只能从这里选）----------
+actions:
+  - name: restart_new_api
+    command: ["docker", "restart", "new-api"]
+    timeout: 90
+  - name: restart_site_api
+    command: ["docker", "restart", "aijyz-site-api"]
+    timeout: 90
+  - name: restart_nginx
+    command: ["systemctl", "restart", "nginx"]
+    timeout: 60
+  - name: reload_nginx
+    command: "nginx -t && systemctl reload nginx"
+    timeout: 30
+  - name: restart_docker
+    command: ["systemctl", "restart", "docker"]
+    timeout: 120
+  - name: docker_prune
+    command: ["docker", "system", "prune", "-f", "--filter", "until=72h"]
+    timeout: 300
+  - name: clean_old_logs
+    command: "find /www/aijiayouzhan/server -name '*.log' -size +200M -exec truncate -s 50M {} \\;"
+    timeout: 60
+
+# ---------- 诊断规则：满足条件就触发动作（all_failed 全部失败 / any_failed 任一失败）----------
+rules:
+  # ---- 站点后端（账号 / 金币 / 抽签）----
+  - all_failed: [站点后端容器]
+    action: restart_site_api
+  - all_failed: [站点后端健康]
+    any_failed: [站点后端容器, 站点后端端口]
+    action: restart_site_api
+  - all_failed: [站点后端日志异常]
+    action: restart_site_api
+  # ---- 上 New API 业务后启用 ----
+  # - all_failed: [NewAPI 容器]
+  #   action: restart_new_api
+  # - all_failed: [NewAPI 状态]
+  #   any_failed: [NewAPI 容器]
+  #   action: restart_new_api
+  - all_failed: [Nginx]
+    action: restart_nginx
+  - all_failed: [主站首页, 会员页]
+    any_failed: [Nginx]
+    action: restart_nginx
+  - all_failed: [磁盘]
+    action: docker_prune
+  - all_failed: [磁盘]
+    action: clean_old_logs
+  - all_failed: [Docker 服务]
+    action: restart_docker
