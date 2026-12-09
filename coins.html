@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>金币中心 · AI 加油站</title>
+<meta name="description" content="注册送金币、每日打卡、邀请好友、店铺消费回填返金币，金币用于月度抽签抽 AI 会员。">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body data-page="coins.html">
+
+<div class="wrap"><div class="page-hero">
+  <h1>金币中心</h1>
+  <p>金币靠做任务攒：注册、打卡、邀请、店铺消费回填。攒够就投进月度抽签，抽 ChatGPT Plus 月卡。金币不可充值、不可提现。</p>
+</div></div>
+
+<!-- 未登录 -->
+<section class="block" id="loginGate"></section>
+
+<!-- 已登录 -->
+<section class="block" id="coinsDash" style="display:none"><div class="wrap">
+  <div class="grid-2">
+    <div class="panel">
+      <h3>我的金币</h3>
+      <div class="big-coins"><span id="balance">0</span> 🪙</div>
+      <p class="small muted" style="margin-top:6px"><span id="userEmail"></span> · <span id="invitedBy"></span></p>
+      <div class="row" style="margin-top:14px">
+        <button class="btn btn-accent" id="checkinBtn" type="button">每日打卡 +5</button>
+        <button class="btn btn-ghost" id="logoutBtn" type="button">退出登录</button>
+      </div>
+      <p class="small muted" id="checkinState" style="margin-top:8px"></p>
+    </div>
+    <div class="panel">
+      <h3>邀请好友</h3>
+      <p class="small muted">好友用你的链接注册并首次打卡，你得 50 金币；TA 累计第 3 个打卡日，你再得 50；TA 首次打卡也得 20。每月最多奖励 20 位好友。</p>
+      <div class="copy-box" style="margin-top:10px">
+        <input type="text" id="inviteLink" readonly value="登录后生成邀请链接">
+        <button class="btn btn-primary" id="copyInvite" type="button">复制</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="panel" style="margin-top:16px">
+    <h3>消费回填：订单换金币</h3>
+    <p class="small muted">在 <span data-shop-name></span> 付款后，把订单号和实付金额填进来。核实后按实付 1 元 = 1 金币到账（一般 24 小时内）。</p>
+    <form id="backfillForm" class="row" style="margin-top:12px" autocomplete="off">
+      <input type="text" id="bfOrder" placeholder="订单号" required maxlength="40" style="flex:2;min-width:200px">
+      <input type="number" id="bfAmount" placeholder="实付金额（元）" required min="0.5" max="50000" step="0.01" style="flex:1;min-width:150px">
+      <input type="text" id="bfNote" placeholder="备注（选填）" maxlength="200" style="flex:1;min-width:150px">
+      <button class="btn btn-accent" type="submit">提交</button>
+    </form>
+    <p class="form-err" id="bfErr"></p>
+    <div class="list" id="bfList"></div>
+  </div>
+
+  <div class="panel" style="margin-top:16px">
+    <h3>月度抽签</h3>
+    <p class="small muted">每月 1 到 25 日投入金币，28 日 20:00 开奖；按投入数量加权抽奖。奖品与开奖结果见首页与「关于」页。</p>
+    <p style="margin-top:8px">奖池已有 <b id="poolCoins">0</b> 枚 · <b id="poolEntries">0</b> 次投币 · <b id="poolUsers">—</b> 人参与 · 我已投 <b id="mineCoins">0</b> 枚</p>
+    <div class="row" style="margin-top:12px">
+      <input type="number" id="joinInput" min="1" step="1" value="1" style="width:110px">
+      <button class="btn btn-gold" id="joinBtn" type="button">投入抽签</button>
+    </div>
+    <p class="small muted" style="margin-top:8px">开奖时间以首页倒计时为准；结果在「关于」页公示，中奖后按邮箱联系开通。</p>
+  </div>
+
+  <div class="grid-2" style="margin-top:16px">
+    <div class="panel"><h3>金币明细</h3><div class="list" id="ledger"></div></div>
+    <div class="panel"><h3>金币排行榜</h3><div class="rank" id="leaderboard"></div></div>
+  </div>
+</div></section>
+
+<section class="block"><div class="wrap">
+  <div class="sec-head"><h2>能做什么任务</h2></div>
+  <div class="panel"><div id="taskList"></div>
+    <p class="small muted" style="margin-top:12px">禁止刷号、虚假订单、自邀等行为；核实到会清零金币并封禁账号。</p></div>
+</div></section>
+
+<script src="assets/site.js"></script>
+<script src="assets/coins.js"></script>
+</body>
+</html>

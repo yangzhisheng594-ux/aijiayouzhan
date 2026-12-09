@@ -4,65 +4,66 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>上手教程 · AI 加油站</title>
-<meta name="description" content="怎么买会员、怎么接 API、怎么测网络，一步步教你。">
+<meta name="description" content="怎么买会员、怎么用卡密开通、怎么回填订单拿金币、常见问题，一步步写给第一次用的人。">
 <link rel="stylesheet" href="assets/style.css">
 </head>
 <body data-page="tutorial.html">
 
 <div class="wrap"><div class="page-hero">
   <h1>上手教程</h1>
-  <p>怎么买、怎么接 API、怎么测网络。每一步都写给第一次用的人。</p>
+  <p>怎么买、怎么开通、怎么拿金币返现。每一步都写给第一次用的人。</p>
 </div></div>
 
-<section style="padding-top:36px"><div class="wrap">
-  <div class="sec-head"><h2>① 怎么买会员 / 代充</h2></div>
+<section class="block"><div class="wrap">
+  <div class="sec-head"><h2>① 怎么买</h2></div>
   <div class="tut">
-    <div class="t-item"><h3><span class="n">1</span>在代充页选套餐</h3>
-      <p>确认权益和价格后点「去店铺下单」，会跳转到合作店铺的商品页。</p></div>
-    <div class="t-item"><h3><span class="n">2</span>填写您自己的账号信息</h3>
-      <p>会员类商品只需要您<b>自己账号的邮箱</b>（用于直充订阅）。我们全程<b>不需要您的密码和两步验证码</b>。</p></div>
-    <div class="t-item"><h3><span class="n">3</span>付款等待到账</h3>
-      <p>一般 30 分钟内到账，最迟 24 小时。到账后可在您账号的「订阅 / Billing」页看到新订阅。</p></div>
-    <div class="t-item"><h3><span class="n">4</span>没到账怎么办</h3>
-      <p>保留订单号，走店铺订单页的售后入口。未到账自动补发，24 小时未解决可全额退款。</p></div>
+    <div class="t-item"><h3><span class="n">1</span>在「算力特惠」选商品</h3>
+      <p>点「去店铺下单」会打开 <span data-shop-name></span>。商品价格以店铺实付页为准。</p></div>
+    <div class="t-item"><h3><span class="n">2</span>付款，留一个能收到邮件的邮箱</h3>
+      <p>不用注册店铺账号。付款后系统<b>自动发卡</b>，卡密和开通说明会显示在订单页 / 发到邮箱。</p></div>
+    <div class="t-item"><h3><span class="n">3</span>按商品说明开通</h3>
+      <p>不同商品的开通方式不一样：接码类是收到验证码后自己填；会员类是按说明提交一次开通请求（<b>不需要你的密码和两步验证码</b>）。严格按商品页的说明操作，不要多提交。</p></div>
   </div>
 </div></section>
 
-<section class="alt"><div class="wrap">
-  <div class="sec-head"><h2>② 怎么接 API</h2></div>
+<section class="block"><div class="wrap">
+  <div class="sec-head"><h2>② 怎么拿金币</h2></div>
   <div class="tut">
-    <div class="t-item"><h3><span class="n">1</span>注册控制台并充值</h3>
-      <p>在「算力 API」页点「注册 / 进入控制台」，邮箱注册后按需充值（10 元起）。</p></div>
-    <div class="t-item"><h3><span class="n">2</span>创建令牌（API Key）</h3>
-      <p>控制台 → 令牌 → 新建。选择分组（标准 / 大流量），设置额度上限，复制生成的 <code>sk-…</code>。</p></div>
-    <div class="t-item"><h3><span class="n">3</span>改两个参数就能用</h3>
-      <p>OpenAI 兼容接口，代码里只需改 base_url 和 key，模型名与官方一致：</p>
-      <ol>
-        <li>base_url 换成：<code>https://你的NewAPI域名/v1</code>（在控制台首页可见）</li>
-        <li>api_key 换成：<code>sk-…</code>（您刚创建的令牌）</li>
-        <li>model 不变，如 <code>gpt-5.2</code>、<code>deepseek-v3</code></li>
-      </ol></div>
-    <div class="t-item"><h3><span class="n">4</span>验证</h3>
-      <p>先用控制台「在线测试」跑一条对话确认计费正常，再接入自己的项目。用量与余额在控制台实时可见。</p></div>
+    <div class="t-item"><h3><span class="n">1</span>付款后记下订单号</h3>
+      <p>在店铺的「查订单」里能看到完整订单号。</p></div>
+    <div class="t-item"><h3><span class="n">2</span>到金币中心提交回填</h3>
+      <p>登录本站账号，在「消费回填」里填订单号和实付金额。</p></div>
+    <div class="t-item"><h3><span class="n">3</span>核实后自动到账</h3>
+      <p>我们去店铺后台核对订单存在且未退款，按实付 1 元 = 1 金币入账，一般 24 小时内。</p></div>
+    <div class="t-item"><h3><span class="n">4</span>每天打卡，攒够了去抽签</h3>
+      <p>每日打卡 +5 金币；邀请好友还有额外奖励。每月 1 到 25 日投币，28 日开奖。</p></div>
+  </div>
+  <p style="margin-top:14px"><a class="btn btn-accent" href="coins.html">去金币中心</a></p>
+</div></section>
+
+<section class="block"><div class="wrap">
+  <div class="sec-head"><h2>③ 怎么用 API</h2></div>
+  <div class="tut">
+    <div class="t-item"><h3><span class="n">1</span>先领官方免费额度</h3>
+      <p>在「白嫖算力」里挑一家平台，注册并领取免费额度。</p></div>
+    <div class="t-item"><h3><span class="n">2</span>创建 API Key</h3>
+      <p>在各家控制台「API Key / 令牌」页创建，复制保存好，不要发给别人。</p></div>
+    <div class="t-item"><h3><span class="n">3</span>填进你的 AI 工具</h3>
+      <p>大多数工具只需要填三样：接口地址（平台文档里有 Base URL）、API Key、模型名。以各家官方文档为准。</p></div>
   </div>
 </div></section>
 
-<section><div class="wrap">
-  <div class="sec-head"><h2>③ 怎么测网络</h2></div>
-  <div class="tut">
-    <div class="t-item"><h3><span class="n">1</span>测连通性</h3>
-      <p>终端执行 <code>curl https://你的NewAPI域名/v1/models -H "Authorization: Bearer sk-…"</code>，能返回模型列表即通。</p></div>
-    <div class="t-item"><h3><span class="n">2</span>测延迟</h3>
-      <p>观察 curl 耗时。国内访问站点服务器在香港轻量上，一般 50–120ms；如超时检查本地网络或代理规则。</p></div>
-    <div class="t-item"><h3><span class="n">3</span>常见报错</h3>
-      <ol>
-        <li><code>401</code>：令牌错误或已过期 → 重新生成令牌</li>
-        <li><code>429</code>：触发分组限流 → 降低并发或升级分组</li>
-        <li><code>insufficient quota</code>：余额不足 → 控制台充值</li>
-      </ol></div>
+<section class="block"><div class="wrap">
+  <div class="sec-head"><h2>④ 常见问题</h2></div>
+  <div class="faq">
+    <details><summary>付款后没收到卡密</summary><div class="ans">先在店铺「查订单」用邮箱查；仍然没有就找店铺客服，报订单号。</div></details>
+    <details><summary>提交开通后多久生效</summary><div class="ans">一般几分钟到半小时，高峰期可能更久。24 小时仍未到账走售后，未到账按商品页规则补发或退款。</div></details>
+    <details><summary>环境检测说高风险，还能登录吗</summary><div class="ans">检测只是参考。先把时区、语言调到账号常用地区，确认 IP 归属地一致、稳定，再登录更稳。</div></details>
+    <details><summary>订单号提交了但金币没到</summary><div class="ans">核实一般 24 小时内。超过 24 小时没到，带上订单号联系店铺客服。</div></details>
   </div>
 </div></section>
 
 <script src="assets/site.js"></script>
+<script src="assets/coins.js"></script>
 </body>
 </html>

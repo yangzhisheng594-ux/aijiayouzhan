@@ -3,65 +3,54 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>优惠情报 · AI 加油站</title>
-<meta name="description" content="AI 免费额度与羊毛情报，每日定时任务自动更新。">
+<title>白嫖算力 · AI 加油站</title>
+<meta name="description" content="AI 免费额度与羊毛情报：新客礼包、每日签到、限时活动，每日自动更新，标注时效与来源。">
 <link rel="stylesheet" href="assets/style.css">
 </head>
 <body data-page="deals.html">
 
 <div class="wrap"><div class="page-hero">
-  <h1>优惠情报</h1>
-  <p>免费额度、新客礼包、限时羊毛。一期由定时任务每日抓取整理后更新本页卡片，标注时效与来源。</p>
+  <h1>白嫖算力</h1>
+  <p>各家平台官方免费额度：新客礼包、每日签到、限时羊毛。情报由定时任务每 6 小时整理一次，标注时效与来源，以官方页面为准。</p>
 </div></div>
 
-<section style="padding-top:36px"><div class="wrap">
-  <div class="sec-head" style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:10px">
-    <div><h2>最新情报</h2><p>上次更新：<span id="updatedAt">——</span>（每日自动刷新）</p></div>
-    <div style="display:flex;gap:8px">
-      <button class="btn btn-ghost" data-f="all" style="font-size:13px;padding:8px 16px">全部</button>
-      <button class="btn btn-ghost" data-f="免费" style="font-size:13px;padding:8px 16px">免费额度</button>
-      <button class="btn btn-ghost" data-f="羊毛" style="font-size:13px;padding:8px 16px">羊毛活动</button>
-      <button class="btn btn-ghost" data-f="降价" style="font-size:13px;padding:8px 16px">价格变动</button>
+<section class="block"><div class="wrap">
+  <div class="row" style="justify-content:space-between;margin-bottom:16px">
+    <div>上次更新：<b id="updatedAt">——</b>（自动刷新）</div>
+    <div class="row">
+      <button class="btn-mini" data-f="all">全部</button>
+      <button class="btn-mini" data-f="免费">免费额度</button>
+      <button class="btn-mini" data-f="羊毛">羊毛活动</button>
+      <button class="btn-mini" data-f="降价">价格变动</button>
     </div>
   </div>
-  <div class="grid-3" id="dealGrid" style="grid-template-columns:repeat(3,1fr)">
-    <!-- JS 渲染，data 由 deals-data.js 提供（二期接定时任务自动生成） -->
-  </div>
-  <p style="margin-top:20px;font-size:12px;color:var(--muted)">免责声明：活动信息随时变动，以官方页面为准。本站仅整理信息，不代操作、不收费。</p>
+  <div class="grid-3" id="dealGrid"></div>
+  <div class="notice" style="margin-top:18px">有新的羊毛或活动？到「关于」页联系我们投稿，核实后上架并署名。链接均指向各平台官方页面，登录与领取请在官方页面完成。</div>
 </div></section>
 
-<script src="deals-data.js"></script><!-- 定时任务生成；404 时走内置兜底数据 -->
+<script src="deals-data.js"></script>
+<script src="assets/site.js"></script>
+<script src="assets/coins.js"></script>
 <script>
-/* 数据优先读定时任务生成的 deals-data.js（window.DEALS_DATA）；
-   文件不存在时用下面的本地兜底数据，页面照样可看。 */
-const DEALS = window.DEALS_DATA || [
-  {cat:"免费", title:"超算互联网新客礼包", desc:"CPU 2000 核时 + GPU 500 卡时，注册即领", src:"超算互联网官网", time:"今日"},
-  {cat:"免费", title:"阿里云百炼 Token 礼包", desc:"新客约 ¥450 额度，通义/DeepSeek/GLM 可用", src:"阿里云", time:"今日"},
-  {cat:"免费", title:"DeepSeek 官方体验赠金", desc:"¥6 赠金，调用 R1 / V3", src:"DeepSeek 开放平台", time:"1 天前"},
-  {cat:"羊毛", title:"Cloudflare Workers AI", desc:"每日免费推理额度自动刷新，多款开源模型", src:"Cloudflare", time:"1 天前"},
-  {cat:"羊毛", title:"AMD AI 开发者平台", desc:"多款开源模型每日免费用，无需绑卡", src:"AMD", time:"2 天前"},
-  {cat:"降价", title:"DeepSeek V3 输入价下调", desc:"API 价格表已更新，标准组同步", src:"本站 API", time:"3 天前"},
-  {cat:"免费", title:"GitHub Copilot 学生认证", desc:"学生邮箱可免费领 Pro，附教程", src:"GitHub", time:"3 天前"},
-  {cat:"羊毛", title:"灵巢每日 100 轮", desc:"注册后每日登录送推理轮次", src:"灵巢", time:"4 天前"},
-  {cat:"降价", title:"Plus 代充周末券", desc:"店铺周末发放满减券，138 附近可再省", src:"合作店铺", time:"5 天前"},
-];
-const COLORS = {"免费":"#f0fdf4/#16a34a","羊毛":"#fffbeb/#d97706","降价":"#eff6ff/#2563eb"};
-function render(f){
-  const list = DEALS.filter(d=>f==="all"||d.cat===f);
-  document.getElementById("dealGrid").innerHTML = list.map(d=>{
-    const [bg,fg] = COLORS[d.cat].split("/");
+const COLORS = { "免费": ["#f0fdf4", "#166534"], "羊毛": ["#fffbeb", "#92400e"], "降价": ["#eff6ff", "#1d4ed8"] };
+function render(f) {
+  const data = window.DEALS_DATA || [];
+  const list = data.filter(d => f === "all" || d.cat === f);
+  document.getElementById("dealGrid").innerHTML = list.map(d => {
+    const [bg, fg] = COLORS[d.cat] || ["#f5f5f4", "#525252"];
     return `<div class="info-card" style="position:relative">
-      <span style="position:absolute;top:20px;right:20px;font-size:11px;font-weight:800;background:${bg};color:${fg};border-radius:999px;padding:4px 10px">${d.cat}</span>
-      <h3 style="padding-right:70px">${d.title}</h3>
-      <p>${d.desc}</p>
-      <p style="margin-top:12px;font-size:11.5px;color:#9ca3af">来源：${d.src} · ${d.time}</p></div>`;
-  }).join("") || "<p style='color:var(--muted)'>该分类暂无情报。</p>";
-  document.getElementById("updatedAt").textContent = window.DEALS_UPDATED
-    || (new Date().toLocaleDateString("zh-CN") + " " + new Date().toLocaleTimeString("zh-CN",{hour:"2-digit",minute:"2-digit"}));
+      <span class="badge" style="position:absolute;top:16px;right:16px;background:${bg};color:${fg}">${esc(d.cat)}</span>
+      <h3 style="padding-right:64px">${esc(d.title)}</h3><p>${esc(d.desc)}</p>
+      <p class="small" style="margin-top:12px;color:#9ca3af">来源：${esc(d.src)} · ${esc(d.time)}</p></div>`;
+  }).join("") || "<p class='muted'>该分类暂无情报。</p>";
+  document.getElementById("updatedAt").textContent = window.DEALS_UPDATED || "内置数据（定时任务未运行）";
 }
 render("all");
-document.querySelectorAll("[data-f]").forEach(b=>b.addEventListener("click",()=>render(b.dataset.f)));
+document.querySelectorAll("[data-f]").forEach(b => b.addEventListener("click", () => {
+  document.querySelectorAll("[data-f]").forEach(x => x.classList.remove("dark"));
+  b.classList.add("dark"); render(b.dataset.f);
+}));
+document.querySelector('[data-f="all"]').classList.add("dark");
 </script>
-<script src="assets/site.js"></script>
 </body>
 </html>
